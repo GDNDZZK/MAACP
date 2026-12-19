@@ -318,6 +318,14 @@ def test_daemon_logs_tail_and_rotation_follow(isolated_data_dir: Path) -> None:
     t.start()
     try:
         _wait_until(lambda: any("MAACP daemon ready" in ln for ln in collected), timeout_s=3.0)
+        if sys.platform == "win32":
+            # On Windows, the daemon's RotatingFileHandler holds an exclusive rename lock on
+            # daemon.log while running; stop the daemon first before simulating external rename.
+            r_stop = _run_cli(
+                ["daemon", "stop", "--data-dir", str(isolated_data_dir), "--json"],
+                data_dir=isolated_data_dir,
+            )
+            assert r_stop.returncode == 0, r_stop.stderr
         rotated = paths.logs_dir / "daemon.log.1"
         paths.daemon_log.rename(rotated)
         paths.daemon_log.write_text(
