@@ -34,9 +34,11 @@ from multiprocessing.connection import Connection, Listener
 from pathlib import Path
 from typing import Any
 
+import psutil
+
 from maacp.errors import ErrorCode, MaacpError
 from maacp.paths import Paths
-from maacp.util.proc import reap_popen, subprocess_no_window_kwargs
+from maacp.util.proc import reap_popen, subprocess_no_window_kwargs, terminate_process_tree
 from maacp.worker.jobobject import WindowsJobObject
 from maacp.worker.main import (
     ENV_CORE_BACKEND,
@@ -196,6 +198,35 @@ def _error_from_response(frame: ResponseFrame) -> MaacpError:
     return MaacpError(code, message, details=details, hint=hint)
 
 
+
+def _resolve_real_worker_pid(proc: subprocess.Popen[Any], instance_id: str) -> int:
+    """Resolve the actual worker Python PID (unwrapping Windows venvlauncher shims)."""
+    if sys.platform != "win32":
+        return proc.pid
+    try:
+        parent = psutil.Process(proc.pid)
+        children = parent.children(recursive=True)
+    except (psutil.Error, OSError):
+        return proc.pid
+    if not children:
+        return proc.pid
+
+    matched: list[psutil.Process] = []
+    for child in children:
+        try:
+            cmdline = " ".join(child.cmdline())
+        except (psutil.Error, OSError):
+            continue
+        if "maacp.worker.main" in cmdline and instance_id in cmdline:
+            return child.pid
+        if "maacp.worker.main" in cmdline:
+            matched.append(child)
+    if matched:
+        return matched[0].pid
+    if len(children) == 1:
+        return children[0].pid
+    return proc.pid
+
 class WorkerHandle:
     """Supervises a single MaaCore worker subprocess and its authenticated IPC channel."""
 
@@ -259,6 +290,7 @@ class WorkerHandle:
         self._exit_event = threading.Event()
         self._stop_threads = threading.Event()
         self._crash_tasks: set[asyncio.Task[None]] = set()
+        self._resolved_pid: int | None = None
 
     # -- Properties ---------------------------------------------------------
 
@@ -268,8 +300,9 @@ class WorkerHandle:
 
     @property
     def pid(self) -> int | None:
+        if self._resolved_pid is not None:
+            return self._resolved_pid
         return self._proc.pid if self._proc is not None else None
-
     @property
     def exit_code(self) -> int | None:
         if self._exit_code is not None:
@@ -400,7 +433,7 @@ class WorkerHandle:
 
         self._conn = conn
         self._close_listener()
-
+        self._resolved_pid = _resolve_real_worker_pid(proc, self._instance_id)
         self._event_queue = asyncio.Queue()
         self._event_dispatch_task = self._loop.create_task(
             self._event_dispatch_loop(),
@@ -566,8 +599,21 @@ class WorkerHandle:
         exit_code: int | None = self._exit_code
         if proc is not None:
             if not graceful and proc.poll() is None:
-                with contextlib.suppress(OSError):
-                    proc.terminate()
+                await asyncio.to_thread(
+                    terminate_process_tree,
+                    proc.pid,
+                    grace_timeout_s=min(1.0, wait_timeout_s),
+                )
+                if (
+                    self._resolved_pid is not None
+                    and self._resolved_pid != proc.pid
+                    and psutil.pid_exists(self._resolved_pid)
+                ):
+                    await asyncio.to_thread(
+                        terminate_process_tree,
+                        self._resolved_pid,
+                        grace_timeout_s=0.5,
+                    )
                 exit_code = await asyncio.to_thread(
                     reap_popen,
                     proc,
@@ -579,9 +625,18 @@ class WorkerHandle:
                     proc,
                     timeout_s=wait_timeout_s,
                 )
+                if (
+                    self._resolved_pid is not None
+                    and self._resolved_pid != proc.pid
+                    and psutil.pid_exists(self._resolved_pid)
+                ):
+                    await asyncio.to_thread(
+                        terminate_process_tree,
+                        self._resolved_pid,
+                        grace_timeout_s=0.5,
+                    )
             if exit_code is not None:
                 self._exit_code = exit_code
-
         # 7. Stop event dispatcher and join helper threads briefly.
         await self._stop_event_dispatcher()
         if self._reader_thread is not None and self._reader_thread.is_alive():
@@ -988,8 +1043,10 @@ class WorkerHandle:
 
     async def hello(self, *, timeout_s: float = 10.0) -> HelloResult:
         result, _ = await self.call(WorkerOp.HELLO, {}, timeout_s=timeout_s)
-        return HelloResult.from_dict(result)
-
+        parsed = HelloResult.from_dict(result)
+        if parsed.pid > 0:
+            self._resolved_pid = parsed.pid
+        return parsed
     async def init(self, args: InitArgs, *, timeout_s: float = 30.0) -> dict[str, Any]:
         result, _ = await self.call(WorkerOp.INIT, args.to_dict(), timeout_s=timeout_s)
         return result
