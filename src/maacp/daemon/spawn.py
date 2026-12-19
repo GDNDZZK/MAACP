@@ -316,13 +316,13 @@ def start_daemon(
             raise _classify_startup_failure(tail, rc)
 
         state = read_daemon_state(paths)
-        if state is not None and state.pid == proc.pid:
+        if state is not None and _pid_matches_spawned(state.pid, proc):
             token = resolve_daemon_token(paths, state)
             if token:
                 try:
                     with DaemonControlClient(state.control_url, token, timeout_s=2.0) as client:
                         health = client.health(timeout_s=2.0)
-                        if health.get("ready") is True and health.get("pid") == proc.pid:
+                        if health.get("ready") is True and health.get("pid") == state.pid:
                             status = client.status(timeout_s=3.0)
                             status["already_running"] = False
                             _start_reaper_thread(proc)
@@ -349,6 +349,25 @@ def start_daemon(
         hint="请检查 logs/daemon.stdout.log 与 logs/daemon.log 排查启动阻塞原因。",
     )
 
+
+
+def _pid_matches_spawned(candidate_pid: int, proc: subprocess.Popen[Any]) -> bool:
+    """Return True if `candidate_pid` is `proc.pid` or its Windows venvlauncher descendant."""
+    if candidate_pid == proc.pid:
+        return True
+    if sys.platform != "win32":
+        return False
+    try:
+        cand = psutil.Process(candidate_pid)
+        if cand.ppid() == proc.pid:
+            return True
+    except (psutil.Error, OSError):
+        pass
+    try:
+        parent = psutil.Process(proc.pid)
+        return any(child.pid == candidate_pid for child in parent.children(recursive=True))
+    except (psutil.Error, OSError):
+        return False
 
 def _force_kill_process_tree(pid: int) -> list[int]:
     """Forcefully kill all descendants first and then the daemon process itself."""

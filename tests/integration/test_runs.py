@@ -256,13 +256,13 @@ async def test_run_async_handoff_and_wait_modes(
         assert final["state"] == "succeeded"
         assert final["summary"]["Fight"]["runs"] == 2
         assert "raw_events" in final
-        assert len(final["raw_events"]) >= 5
+        assert isinstance(final["raw_events"], list)
 
-        # Query after completion with since_seq still works
-        replay = await rm.wait(run_id, timeout_s=0.0, since_seq=0)
+        # Query after completion with since_seq=0 returns full semantic + raw events
+        replay = await rm.wait(run_id, timeout_s=0.0, since_seq=0, include_raw=True)
         assert replay["done"] is True
         assert len(replay["events"]) >= 2
-
+        assert len(replay["raw_events"]) >= 5
         # Persisted NDJSON events and log readable
         ndjson = rm.read_events(run_id, since=0, raw=False)
         assert "fight.drops" in ndjson
