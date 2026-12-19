@@ -467,8 +467,8 @@ jobs:
       - name: Set up uv
         uses: astral-sh/setup-uv@v5
         with:
+          enable-cache: false
           python-version: "3.13"
-
       - name: Download built distributions (when PyPI publish was skipped)
         if: needs.publish-pypi.result != 'success'
         uses: actions/download-artifact@v4
