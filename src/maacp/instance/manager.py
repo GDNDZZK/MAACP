@@ -18,11 +18,10 @@ from collections import deque
 from collections.abc import AsyncIterator, Awaitable, Callable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Literal
+from typing import TYPE_CHECKING, Any, Literal
 
 from maacp.config import Settings
 from maacp.core.enums import AsstMsg
-from maacp.daemon.services import InstallerProtocol
 from maacp.errors import ErrorCode, MaacpError, WarningCode, WarningDict, make_warning
 from maacp.instance.adb import AdbHelper
 from maacp.instance.control_dsl import (
@@ -68,6 +67,9 @@ from maacp.worker.supervisor import (
     WorkerHandle,
     WorkerSupervisor,
 )
+
+if TYPE_CHECKING:
+    from maacp.daemon.services import InstallerProtocol
 
 logger = logging.getLogger("maacp.instance.manager")
 

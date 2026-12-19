@@ -3,7 +3,20 @@
 
 from __future__ import annotations
 
-from maacp.daemon.app import build_app
+from typing import TYPE_CHECKING, Any
+
 from maacp.daemon.services import Services
+
+if TYPE_CHECKING:
+    from maacp.daemon.app import build_app
+
+
+def __getattr__(name: str) -> Any:
+    if name == "build_app":
+        from maacp.daemon.app import build_app
+
+        return build_app
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
 
 __all__ = ["Services", "build_app"]

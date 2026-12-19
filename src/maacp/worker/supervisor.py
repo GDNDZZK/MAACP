@@ -73,7 +73,7 @@ DEFAULT_REQUEST_TIMEOUT_S: float = 30.0
 DEFAULT_DESTROY_TIMEOUT_S: float = 5.0
 
 # Conservative AF_UNIX path limit (macOS sun_path is 104 bytes, Linux is 108 bytes).
-_MAX_UNIX_SOCKET_PATH_BYTES: int = 100
+_MAX_UNIX_SOCKET_PATH_BYTES: int = 94
 
 
 class CrashReason(StrEnum):
@@ -129,6 +129,7 @@ def _build_ipc_address(paths: Paths, instance_id: str) -> tuple[str, str, Path |
         paths.ipc_dir / f"w-{rand}.sock",
         paths.run_dir / f"w-{rand}.sock",
         Path(tempfile.gettempdir()) / f"maacp-{os.getpid()}-{rand}.sock",
+        Path("/tmp") / f"maacp-{rand}.sock",
     ]
     chosen = candidates[-1]
     for candidate in candidates:

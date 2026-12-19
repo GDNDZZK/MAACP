@@ -10,6 +10,7 @@ import secrets
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 from multiprocessing.connection import Listener
@@ -331,11 +332,22 @@ def test_worker_subprocess_with_native_fake_maacore(
 ) -> None:
     """Spawn a real worker subprocess backed by compiled `libMaaCore` over IPC."""
     authkey = secrets.token_bytes(32)
+    sock_path: Path | None = None
     if sys.platform == "win32":
         address = rf"\\.\pipe\maacp-test-native-{os.getpid()}-{secrets.token_hex(4)}"
         family = "AF_PIPE"
     else:
-        address = str(tmp_path / "worker-native.sock")
+        candidate = tmp_path / "worker-native.sock"
+        if len(str(candidate).encode("utf-8")) <= 94:
+            sock_path = candidate
+        else:
+            tmp_dir = Path(tempfile.gettempdir())
+            if len(str(tmp_dir).encode("utf-8")) > 60:
+                tmp_dir = Path("/tmp")
+            sock_path = tmp_dir / f"maacp-t-{secrets.token_hex(6)}.sock"
+            if len(str(sock_path).encode("utf-8")) > 94:
+                sock_path = Path("/tmp") / f"maacp-t-{secrets.token_hex(6)}.sock"
+        address = str(sock_path)
         family = "AF_UNIX"
 
     env = dict(os.environ)
@@ -345,72 +357,78 @@ def test_worker_subprocess_with_native_fake_maacore(
     env["MAACP_CORE_BACKEND"] = "ctypes"
     env["MAACP_WORKER_PPID"] = str(os.getpid())
 
-    with Listener(address, family=family, authkey=authkey) as listener:
-        proc = subprocess.Popen(
-            [sys.executable, "-m", "maacp.worker.main", "--instance", "native-e2e"],
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            env=env,
-        )
-        try:
-            conn = listener.accept()
-            with conn:
-                send_frame(conn, RequestFrame(id=1, op=WorkerOp.HELLO))
-                hello_resp = recv_frame(conn)
-                assert isinstance(hello_resp, ResponseFrame)
-                assert hello_resp.ok is True
-                assert hello_resp.result is not None
-                assert hello_resp.result["core_version"] == "v6.23.5-fake-native"
-
-                send_frame(conn, RequestFrame(id=2, op=WorkerOp.CREATE))
-                create_resp = recv_frame(conn)
-                assert isinstance(create_resp, ResponseFrame) and create_resp.ok is True
-
-                send_frame(
-                    conn,
-                    RequestFrame(
-                        id=3,
-                        op=WorkerOp.CONNECT,
-                        args={"adb_path": "/usr/bin/adb", "address": "127.0.0.1:16384"},
-                    ),
-                )
-                connect_resp: ResponseFrame | None = None
-                events: list[EventFrame] = []
-                while connect_resp is None:
-                    frame = recv_frame(conn)
-                    if isinstance(frame, EventFrame):
-                        events.append(frame)
-                    elif isinstance(frame, ResponseFrame) and frame.id == 3:
-                        connect_resp = frame
-
-                assert connect_resp.ok is True
-                assert connect_resp.result is not None
-                assert connect_resp.result["uuid"] == "fake-native-uuid-001"
-                assert len(events) >= 1
-
-                send_frame(conn, RequestFrame(id=4, op=WorkerOp.SCREENCAP, args={"fresh": True}))
-                sc_resp: ResponseFrame | None = None
-                while sc_resp is None:
-                    frame = recv_frame(conn)
-                    if isinstance(frame, ResponseFrame) and frame.id == 4:
-                        sc_resp = frame
-                assert sc_resp.ok is True
-                assert sc_resp.blob_data is not None
-                assert Image.open(io.BytesIO(sc_resp.blob_data)).size == (4, 3)
-
-                send_frame(conn, RequestFrame(id=5, op=WorkerOp.DESTROY))
-                destroy_resp: ResponseFrame | None = None
-                while destroy_resp is None:
-                    frame = recv_frame(conn)
-                    if isinstance(frame, ResponseFrame) and frame.id == 5:
-                        destroy_resp = frame
-                assert destroy_resp.ok is True
-        finally:
-            if proc.stdin is not None:
-                proc.stdin.close()
-            rc = proc.wait(timeout=10)
-            assert rc == 0, (
-                f"Worker exited with {rc}; stderr:\n"
-                f"{proc.stderr.read().decode('utf-8', errors='replace') if proc.stderr else ''}"
+    try:
+        with Listener(address, family=family, authkey=authkey) as listener:
+            proc = subprocess.Popen(
+                [sys.executable, "-m", "maacp.worker.main", "--instance", "native-e2e"],
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                env=env,
             )
+            try:
+                conn = listener.accept()
+                with conn:
+                    send_frame(conn, RequestFrame(id=1, op=WorkerOp.HELLO))
+                    hello_resp = recv_frame(conn)
+                    assert isinstance(hello_resp, ResponseFrame)
+                    assert hello_resp.ok is True
+                    assert hello_resp.result is not None
+                    assert hello_resp.result["core_version"] == "v6.23.5-fake-native"
+
+                    send_frame(conn, RequestFrame(id=2, op=WorkerOp.CREATE))
+                    create_resp = recv_frame(conn)
+                    assert isinstance(create_resp, ResponseFrame) and create_resp.ok is True
+
+                    send_frame(
+                        conn,
+                        RequestFrame(
+                            id=3,
+                            op=WorkerOp.CONNECT,
+                            args={"adb_path": "/usr/bin/adb", "address": "127.0.0.1:16384"},
+                        ),
+                    )
+                    connect_resp: ResponseFrame | None = None
+                    events: list[EventFrame] = []
+                    while connect_resp is None:
+                        frame = recv_frame(conn)
+                        if isinstance(frame, EventFrame):
+                            events.append(frame)
+                        elif isinstance(frame, ResponseFrame) and frame.id == 3:
+                            connect_resp = frame
+
+                    assert connect_resp.ok is True
+                    assert connect_resp.result is not None
+                    assert connect_resp.result["uuid"] == "fake-native-uuid-001"
+                    assert len(events) >= 1
+
+                    send_frame(
+                        conn, RequestFrame(id=4, op=WorkerOp.SCREENCAP, args={"fresh": True})
+                    )
+                    sc_resp: ResponseFrame | None = None
+                    while sc_resp is None:
+                        frame = recv_frame(conn)
+                        if isinstance(frame, ResponseFrame) and frame.id == 4:
+                            sc_resp = frame
+                    assert sc_resp.ok is True
+                    assert sc_resp.blob_data is not None
+                    assert Image.open(io.BytesIO(sc_resp.blob_data)).size == (4, 3)
+
+                    send_frame(conn, RequestFrame(id=5, op=WorkerOp.DESTROY))
+                    destroy_resp: ResponseFrame | None = None
+                    while destroy_resp is None:
+                        frame = recv_frame(conn)
+                        if isinstance(frame, ResponseFrame) and frame.id == 5:
+                            destroy_resp = frame
+                    assert destroy_resp.ok is True
+            finally:
+                if proc.stdin is not None:
+                    proc.stdin.close()
+                rc = proc.wait(timeout=10)
+                assert rc == 0, (
+                    f"Worker exited with {rc}; stderr:\n"
+                    f"{proc.stderr.read().decode('utf-8', errors='replace') if proc.stderr else ''}"
+                )
+    finally:
+        if sock_path is not None:
+            sock_path.unlink(missing_ok=True)

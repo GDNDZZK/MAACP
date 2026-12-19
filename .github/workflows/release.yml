@@ -10,16 +10,73 @@ on:
         description: "Publish built distributions to PyPI via Trusted Publishing (OIDC)"
         type: boolean
         default: false
+      prerelease:
+        description: "Mark GitHub Release as a prerelease (auto-detected for -alpha/-beta/-rc tags)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
+  verify:
+    name: Release Quality Gate
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Ensure gcc available
+        shell: bash
+        run: |
+          if ! command -v gcc >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y gcc
+          fi
+          gcc --version
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: "pyproject.toml"
+          python-version: "3.13"
+
+      - name: Install dev dependencies
+        run: uv sync --group dev --python 3.13
+
+      - name: Run ruff check
+        run: uv run ruff check src tests
+
+      - name: Run pyright
+        run: uv run pyright src tests
+
+      - name: Run unit tests
+        run: uv run pytest tests/unit -v
+
+      - name: Run native C ABI tests
+        run: uv run pytest tests/native -m native -v
+
+      - name: Run integration tests
+        run: uv run pytest tests/integration -v
+
+      - name: Run lifecycle tests
+        run: uv run pytest tests/lifecycle -m lifecycle -v
+
+      - name: Run offline contract tests
+        run: uv run pytest tests/contract -m "not live_prts and not live_github and not live_mirrorchyan and not e2e" -v
+
   build:
-    name: Build & Verify Distributions
+    name: Build Artifacts & Checksums
     runs-on: ubuntu-24.04
     outputs:
       version: ${{ steps.meta.outputs.version }}
+      tag: ${{ steps.meta.outputs.tag }}
+      is_prerelease: ${{ steps.meta.outputs.is_prerelease }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,32 +85,76 @@ jobs:
         uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
+          cache-dependency-glob: "pyproject.toml"
           python-version: "3.13"
 
-      - name: Read version & validate git tag
+      - name: Validate version consistency & git tag
         id: meta
         shell: bash
+        env:
+          INPUT_PRERELEASE: ${{ inputs.prerelease || false }}
         run: |
-          VERSION=$(uv run --no-project python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')
-          echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
-          echo "Package version: ${VERSION}"
-          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
-            TAG_VERSION="${GITHUB_REF#refs/tags/v}"
-            if [[ "${TAG_VERSION}" != "${VERSION}" ]]; then
-              echo "::error::Git tag v${TAG_VERSION} does not match pyproject.toml version ${VERSION}"
-              exit 1
-            fi
-          fi
+          uv run --no-project python - <<'PY'
+          import ast
+          import os
+          import re
+          import tomllib
+          from pathlib import Path
+
+          with open("pyproject.toml", "rb") as fh:
+              pyproject_ver = tomllib.load(fh)["project"]["version"]
+
+          version_tree = ast.parse(Path("src/maacp/_version.py").read_text(encoding="utf-8"))
+          module_ver = None
+          for node in version_tree.body:
+              if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.target.id == "__version__":
+                  if node.value is not None:
+                      module_ver = ast.literal_eval(node.value)
+              elif isinstance(node, ast.Assign):
+                  for target in node.targets:
+                      if isinstance(target, ast.Name) and target.id == "__version__":
+                          module_ver = ast.literal_eval(node.value)
+
+          assert module_ver == pyproject_ver, (
+              f"Version mismatch: pyproject.toml={pyproject_ver!r} vs src/maacp/_version.py={module_ver!r}"
+          )
+
+          github_ref = os.environ.get("GITHUB_REF", "")
+          if github_ref.startswith("refs/tags/v"):
+              tag = github_ref.removeprefix("refs/tags/")
+              tag_ver = tag.removeprefix("v")
+              assert tag_ver == pyproject_ver, (
+                  f"Git tag {tag!r} does not match pyproject.toml version {pyproject_ver!r}"
+              )
+          else:
+              tag = f"v{pyproject_ver}"
+
+          input_pre = os.environ.get("INPUT_PRERELEASE", "false").lower() == "true"
+          tag_lower = tag.lower()
+          is_pre = input_pre or any(
+              marker in tag_lower for marker in ("-alpha", "-beta", "-rc")
+          ) or bool(re.search(r"\d+(?:a|b|rc)\d+$", pyproject_ver, re.IGNORECASE))
+
+          out_path = Path(os.environ["GITHUB_OUTPUT"])
+          with out_path.open("a", encoding="utf-8") as out:
+              out.write(f"version={pyproject_ver}\n")
+              out.write(f"tag={tag}\n")
+              out.write(f"is_prerelease={'true' if is_pre else 'false'}\n")
+
+          print(f"Validated version={pyproject_ver}, tag={tag}, is_prerelease={is_pre}")
+          PY
 
       - name: Build sdist and wheel
         run: uv build
 
-      - name: Verify wheel contents (_skills, schemas, vendor, LICENSE/NOTICE)
+      - name: Verify wheel & sdist contents (skills, schemas, vendor, licenses, 0 docs/)
         shell: bash
         run: |
           uv run --no-project python - <<'PY'
           import glob
+          import tarfile
           import zipfile
+          from pathlib import Path
 
           wheels = sorted(glob.glob("dist/*.whl"))
           sdists = sorted(glob.glob("dist/*.tar.gz"))
@@ -61,15 +162,23 @@ jobs:
           assert len(sdists) == 1, f"Expected 1 sdist, found: {sdists}"
 
           with zipfile.ZipFile(wheels[0]) as zf:
-              names = set(zf.namelist())
+              whl_names = set(zf.namelist())
+
+          leaked_whl_docs = [n for n in whl_names if "docs" in Path(n).parts]
+          assert not leaked_whl_docs, f"Design docs leaked into wheel: {leaked_whl_docs}"
+
+          with tarfile.open(sdists[0], "r:gz") as tf:
+              sdist_names = tf.getnames()
+          leaked_sdist_docs = [n for n in sdist_names if "docs" in Path(n).parts]
+          assert not leaked_sdist_docs, f"Design docs leaked into sdist: {leaked_sdist_docs}"
 
           skill_mds = sorted(
-              n for n in names if n.startswith("maacp/_skills/") and n.endswith("/SKILL.md")
+              n for n in whl_names if n.startswith("maacp/_skills/") and n.endswith("/SKILL.md")
           )
           assert len(skill_mds) == 13, f"Expected 13 packaged SKILL.md files, found {len(skill_mds)}"
 
           task_schemas = sorted(
-              n for n in names if n.startswith("maacp/tasks/schemas/") and n.endswith(".json")
+              n for n in whl_names if n.startswith("maacp/tasks/schemas/") and n.endswith(".json")
           )
           assert len(task_schemas) == 20, f"Expected 20 task schemas, found {len(task_schemas)}"
 
@@ -78,9 +187,89 @@ jobs:
               "maacp/vendor/maa-infra.schema.json",
               "maacp/vendor/NOTICE",
           ):
-              assert req in names, f"Missing required file in wheel: {req}"
+              assert req in whl_names, f"Missing required file in wheel: {req}"
 
-          print(f"Release artifact check passed: {wheels[0]} & {sdists[0]}")
+          license_entries = [n for n in whl_names if ".dist-info/licenses/" in n]
+          assert any(n.endswith("/LICENSE") for n in license_entries), f"LICENSE missing: {license_entries}"
+          assert any(n.endswith("/NOTICE") for n in license_entries), f"NOTICE missing: {license_entries}"
+
+          print(
+              f"Release artifact check passed: {wheels[0]} & {sdists[0]} "
+              "(13 skills, 20 schemas, vendor, LICENSE/NOTICE, 0 docs/)"
+          )
+          PY
+
+      - name: Package standalone Skills archives (.tar.gz & .zip)
+        shell: bash
+        env:
+          RELEASE_VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          uv run --no-project python - <<'PY'
+          import os
+          import tarfile
+          import zipfile
+          from pathlib import Path
+
+          version = os.environ["RELEASE_VERSION"]
+          skills_root = Path("skills")
+          skill_dirs = sorted(
+              p for p in skills_root.iterdir() if p.is_dir() and (p / "SKILL.md").is_file()
+          )
+          assert len(skill_dirs) == 13, f"Expected 13 skill directories, found {len(skill_dirs)}"
+
+          prefix = f"maacp-skills-v{version}"
+          tar_path = Path("dist") / f"{prefix}.tar.gz"
+          zip_path = Path("dist") / f"{prefix}.zip"
+
+          files_to_pack: list[tuple[Path, str]] = []
+          for skill_dir in skill_dirs:
+              for path in sorted(skill_dir.rglob("*")):
+                  if path.is_file():
+                      rel = path.relative_to(skills_root).as_posix()
+                      files_to_pack.append((path, f"{prefix}/{rel}"))
+
+          with tarfile.open(tar_path, "w:gz") as tf:
+              for src, arcname in files_to_pack:
+                  tf.add(src, arcname=arcname)
+
+          with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+              for src, arcname in files_to_pack:
+                  zf.write(src, arcname=arcname)
+
+          # Verify both archives contain all 13 SKILL.md files
+          with tarfile.open(tar_path, "r:gz") as tf:
+              tar_skills = [n for n in tf.getnames() if n.endswith("/SKILL.md")]
+          with zipfile.ZipFile(zip_path) as zf:
+              zip_skills = [n for n in zf.namelist() if n.endswith("/SKILL.md")]
+          assert len(tar_skills) == 13, f"Expected 13 SKILL.md in {tar_path}, found {len(tar_skills)}"
+          assert len(zip_skills) == 13, f"Expected 13 SKILL.md in {zip_path}, found {len(zip_skills)}"
+
+          print(f"Packaged standalone skills archives: {tar_path.name}, {zip_path.name} ({len(files_to_pack)} files)")
+          PY
+
+      - name: Generate dist/SHA256SUMS.txt
+        shell: bash
+        run: |
+          uv run --no-project python - <<'PY'
+          import hashlib
+          from pathlib import Path
+
+          dist_dir = Path("dist")
+          artifacts = sorted(
+              p for p in dist_dir.iterdir()
+              if p.is_file() and p.name != "SHA256SUMS.txt"
+          )
+          assert len(artifacts) == 4, f"Expected 4 release artifacts, found: {[p.name for p in artifacts]}"
+
+          lines: list[str] = []
+          for artifact in artifacts:
+              digest = hashlib.sha256(artifact.read_bytes()).hexdigest()
+              lines.append(f"{digest}  {artifact.name}")
+
+          sums_path = dist_dir / "SHA256SUMS.txt"
+          sums_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+          print("Generated dist/SHA256SUMS.txt:")
+          print(sums_path.read_text(encoding="utf-8"))
           PY
 
       - name: Upload distribution artifacts
@@ -90,10 +279,143 @@ jobs:
           path: dist/
           retention-days: 7
 
+  github-release:
+    name: Create / Update GitHub Release
+    needs: [verify, build]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download distribution artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: maacp-dist
+          path: dist/
+
+      - name: Prepare release notes from CHANGELOG.md
+        shell: bash
+        env:
+          RELEASE_VERSION: ${{ needs.build.outputs.version }}
+          RELEASE_TAG: ${{ needs.build.outputs.tag }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import glob
+          import os
+          import re
+          import textwrap
+          from pathlib import Path
+
+          version = os.environ["RELEASE_VERSION"]
+          tag = os.environ["RELEASE_TAG"]
+          repo = os.environ["REPO"]
+
+          wheel_files = sorted(glob.glob("dist/*.whl"))
+          wheel_name = Path(wheel_files[0]).name if wheel_files else f"maacp-{version}-py3-none-any.whl"
+          skills_tar = f"maacp-skills-{tag}.tar.gz"
+          skills_zip = f"maacp-skills-{tag}.zip"
+
+          changelog_section = ""
+          changelog_path = Path("CHANGELOG.md")
+          if changelog_path.is_file():
+              text = changelog_path.read_text(encoding="utf-8")
+              pattern = re.compile(
+                  rf"^##\s+\[?v?{re.escape(version)}\]?[^\n]*\n(.*?)(?=^##\s+|\Z)",
+                  re.MULTILINE | re.DOTALL,
+              )
+              match = pattern.search(text)
+              if match:
+                  changelog_section = match.group(1).strip()
+
+          if not changelog_section:
+              changelog_section = (
+                  f"Release `{tag}` of MAACP (see auto-generated notes below for full commit summary)."
+              )
+
+          install_section = textwrap.dedent(
+              f"""\
+              ## Installation
+
+              ### Quick run with `uvx` (recommended)
+              ```bash
+              # From PyPI (when published)
+              uvx maacp=={version} --version
+
+              # Or directly from this GitHub Release wheel
+              uvx --from "https://github.com/{repo}/releases/download/{tag}/{wheel_name}" maacp --version
+              ```
+
+              ### Install with `pip`
+              ```bash
+              pip install maacp=={version}
+              # Or directly from wheel:
+              pip install "https://github.com/{repo}/releases/download/{tag}/{wheel_name}"
+              ```
+
+              ### Standalone Agent Skills (13 skills)
+              Download `{skills_tar}` or `{skills_zip}` from the assets below, or export via CLI:
+              ```bash
+              maacp skills export ./maacp-skills
+              ```
+
+              ### Checksum Verification
+              ```bash
+              sha256sum -c SHA256SUMS.txt
+              ```
+              """
+          ).strip()
+
+          body = f"{changelog_section}\n\n{install_section}\n"
+          Path("release_notes.md").write_text(body, encoding="utf-8")
+          print("Prepared release_notes.md:")
+          print(body)
+          PY
+
+      - name: Publish GitHub Release (idempotent)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.build.outputs.tag }}
+          IS_PRERELEASE: ${{ needs.build.outputs.is_prerelease }}
+        run: |
+          set -euo pipefail
+          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
+            echo "Release ${RELEASE_TAG} already exists; updating notes and assets..."
+            if [[ "${IS_PRERELEASE}" == "true" ]]; then
+              gh release edit "${RELEASE_TAG}" \
+                --title "MAACP ${RELEASE_TAG}" \
+                --notes-file release_notes.md \
+                --prerelease
+            else
+              gh release edit "${RELEASE_TAG}" \
+                --title "MAACP ${RELEASE_TAG}" \
+                --notes-file release_notes.md \
+                --prerelease=false
+            fi
+            gh release upload "${RELEASE_TAG}" dist/* --clobber
+          else
+            echo "Creating new GitHub Release ${RELEASE_TAG}..."
+            CREATE_ARGS=(
+              "${RELEASE_TAG}"
+              dist/*
+              --title "MAACP ${RELEASE_TAG}"
+              --notes-file release_notes.md
+              --generate-notes
+            )
+            if [[ "${IS_PRERELEASE}" == "true" ]]; then
+              CREATE_ARGS+=(--prerelease)
+            fi
+            gh release create "${CREATE_ARGS[@]}"
+          fi
+
   publish-pypi:
     name: Publish to PyPI (OIDC Trusted Publishing)
-    needs: [build]
-    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.publish_to_pypi)
+    needs: [verify, build]
+    if: (startsWith(github.ref, 'refs/tags/v') && vars.ENABLE_PYPI_PUBLISH == 'true') || (github.event_name == 'workflow_dispatch' && inputs.publish_to_pypi)
     runs-on: ubuntu-24.04
     environment:
       name: pypi
@@ -107,15 +429,26 @@ jobs:
           name: maacp-dist
           path: dist/
 
+      - name: Stage Python wheel and sdist for PyPI
+        shell: bash
+        env:
+          RELEASE_VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p pypi-dist
+          cp dist/*.whl pypi-dist/
+          cp "dist/maacp-${RELEASE_VERSION}.tar.gz" pypi-dist/
+          ls -la pypi-dist/
+
       - name: Publish distributions to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
-          packages-dir: dist/
+          packages-dir: pypi-dist/
 
   smoke-test:
-    name: 6-Platform Smoke (${{ matrix.os }})
-    needs: [build, publish-pypi]
-    if: ${{ always() && needs.build.result == 'success' && (needs.publish-pypi.result == 'success' || needs.publish-pypi.result == 'skipped') }}
+    name: 5-Platform Smoke (${{ matrix.os }})
+    needs: [verify, build, publish-pypi]
+    if: ${{ always() && needs.verify.result == 'success' && needs.build.result == 'success' && (needs.publish-pypi.result == 'success' || needs.publish-pypi.result == 'skipped') }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -126,7 +459,6 @@ jobs:
           - windows-2025
           - windows-11-arm
           - macos-15
-          - macos-13
     steps:
       - name: Set up uv
         uses: astral-sh/setup-uv@v5
@@ -140,14 +472,13 @@ jobs:
           name: maacp-dist
           path: dist/
 
-      - name: Smoke test published PyPI package (uvx maacp==<ver> --version & doctor)
+      - name: Smoke test published PyPI package (version, doctor, skills export)
         if: needs.publish-pypi.result == 'success'
         shell: bash
         env:
           RELEASE_VERSION: ${{ needs.build.outputs.version }}
         run: |
           set -euo pipefail
-          # Retry briefly to allow PyPI CDN propagation
           VER_OK=0
           for attempt in 1 2 3 4 5 6; do
             if OUTPUT=$(uvx --refresh "maacp==${RELEASE_VERSION}" --version 2>&1); then
@@ -165,7 +496,6 @@ jobs:
             exit 1
           fi
 
-          # Run doctor smoke test (exit 0 = all green, exit 6 = CORE_NOT_INSTALLED on fresh runner)
           set +e
           uvx "maacp==${RELEASE_VERSION}" doctor
           RC=$?
@@ -176,7 +506,20 @@ jobs:
             exit "${RC}"
           fi
 
-      - name: Smoke test local wheel (dry-run workflow_dispatch)
+          SKILLS_DIR="./smoke-skills-export"
+          rm -rf "${SKILLS_DIR}"
+          uvx "maacp==${RELEASE_VERSION}" skills export "${SKILLS_DIR}" --json
+          uv run --no-project python - "${SKILLS_DIR}" <<'PY'
+          import sys
+          from pathlib import Path
+
+          out_dir = Path(sys.argv[1])
+          exported = sorted(p for p in out_dir.iterdir() if p.is_dir() and (p / "SKILL.md").is_file())
+          assert len(exported) == 13, f"Expected 13 exported skills, found {len(exported)}: {[p.name for p in exported]}"
+          print(f"Verified 13 exported skills in {out_dir}")
+          PY
+
+      - name: Smoke test local wheel (version, doctor, skills export)
         if: needs.publish-pypi.result != 'success'
         shell: bash
         env:
@@ -197,3 +540,16 @@ jobs:
             echo "::error::Unexpected exit code from maacp doctor: ${RC}"
             exit "${RC}"
           fi
+
+          SKILLS_DIR="./smoke-skills-export"
+          rm -rf "${SKILLS_DIR}"
+          uvx --from "${WHEEL}" maacp skills export "${SKILLS_DIR}" --json
+          uv run --no-project python - "${SKILLS_DIR}" <<'PY'
+          import sys
+          from pathlib import Path
+
+          out_dir = Path(sys.argv[1])
+          exported = sorted(p for p in out_dir.iterdir() if p.is_dir() and (p / "SKILL.md").is_file())
+          assert len(exported) == 13, f"Expected 13 exported skills, found {len(exported)}: {[p.name for p in exported]}"
+          print(f"Verified 13 exported skills in {out_dir}")
+          PY

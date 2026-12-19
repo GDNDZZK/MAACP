@@ -27,6 +27,7 @@ jobs:
         uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
+          cache-dependency-glob: "pyproject.toml"
           python-version: "3.13"
 
       - name: Install dev dependencies
@@ -36,7 +37,7 @@ jobs:
         run: uv run ruff check src tests
 
       - name: Run pyright
-        run: uv run pyright
+        run: uv run pyright src tests
 
   test-matrix:
     name: Test (${{ matrix.os }} / py${{ matrix.python-version }})
@@ -50,7 +51,6 @@ jobs:
           - windows-2025
           - windows-11-arm
           - macos-15
-          - macos-13
         python-version:
           - "3.11"
           - "3.13"
@@ -94,6 +94,7 @@ jobs:
         uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
+          cache-dependency-glob: "pyproject.toml"
           python-version: ${{ matrix.python-version }}
 
       - name: Install dev dependencies
@@ -109,13 +110,7 @@ jobs:
         run: uv run pytest tests/integration -v
 
       - name: Run daemon lifecycle tests
-        shell: bash
-        run: |
-          if [ -d tests/lifecycle ] && find tests/lifecycle -maxdepth 2 -name 'test_*.py' | grep -q .; then
-            uv run pytest tests/lifecycle -m lifecycle -v
-          else
-            echo "No lifecycle test files found under tests/lifecycle yet; skipping."
-          fi
+        run: uv run pytest tests/lifecycle -m lifecycle -v
 
       - name: Run offline contract tests
         run: uv run pytest tests/contract -m "not live_prts and not live_github and not live_mirrorchyan and not e2e" -v
@@ -133,7 +128,6 @@ jobs:
           - windows-2025
           - windows-11-arm
           - macos-15
-          - macos-13
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -142,23 +136,37 @@ jobs:
         uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
+          cache-dependency-glob: "pyproject.toml"
           python-version: "3.13"
 
       - name: Build sdist and wheel
         run: uv build
 
-      - name: Verify wheel includes _skills, task schemas, vendor schemas, and license files
+      - name: Verify wheel & sdist contents
         shell: bash
         run: |
           uv run --no-project python - <<'PY'
           import glob
+          import tarfile
           import zipfile
+          from pathlib import Path
 
           wheels = sorted(glob.glob("dist/*.whl"))
+          sdists = sorted(glob.glob("dist/*.tar.gz"))
           assert len(wheels) == 1, f"Expected exactly 1 wheel in dist/, found: {wheels}"
+          assert len(sdists) == 1, f"Expected exactly 1 sdist in dist/, found: {sdists}"
+
           whl_path = wheels[0]
           with zipfile.ZipFile(whl_path) as zf:
               names = set(zf.namelist())
+
+          leaked_whl_docs = [n for n in names if "docs" in Path(n).parts]
+          assert not leaked_whl_docs, f"Design docs leaked into wheel: {leaked_whl_docs}"
+
+          with tarfile.open(sdists[0], "r:gz") as tf:
+              sdist_names = tf.getnames()
+          leaked_sdist_docs = [n for n in sdist_names if "docs" in Path(n).parts]
+          assert not leaked_sdist_docs, f"Design docs leaked into sdist: {leaked_sdist_docs}"
 
           expected_skills = [
               "maacp-quickstart",
@@ -198,7 +206,7 @@ jobs:
           license_entries = [n for n in names if ".dist-info/licenses/" in n]
           assert any(n.endswith("/LICENSE") for n in license_entries), f"LICENSE missing from wheel: {license_entries}"
           assert any(n.endswith("/NOTICE") for n in license_entries), f"NOTICE missing from wheel: {license_entries}"
-          print(f"Verified wheel {whl_path}: 13 skills, 20 task schemas, vendored schemas, LICENSE & NOTICE OK.")
+          print(f"Verified wheel {whl_path}: 13 skills, 20 task schemas, vendored schemas, LICENSE & NOTICE, 0 docs/ OK.")
           PY
 
       - name: Smoke test uvx --from dist/*.whl maacp --version

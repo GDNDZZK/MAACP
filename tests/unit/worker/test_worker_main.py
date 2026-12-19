@@ -9,6 +9,7 @@ import os
 import secrets
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 from multiprocessing.connection import Listener
@@ -35,6 +36,27 @@ from maacp.worker.protocol import (
     recv_frame,
     send_frame,
 )
+
+_MAX_UNIX_SOCKET_BYTES = 94
+
+
+def _make_ipc_address(prefix: str, tmp_path: Path) -> tuple[str, str, Path | None]:
+    """Create a cross-platform IPC address respecting macOS 104-byte AF_UNIX limit."""
+    if sys.platform == "win32":
+        address = rf"\\.\pipe\maacp-{prefix}-{os.getpid()}-{secrets.token_hex(4)}"
+        return address, "AF_PIPE", None
+
+    candidate = tmp_path / f"{prefix}.sock"
+    if len(str(candidate).encode("utf-8")) <= _MAX_UNIX_SOCKET_BYTES:
+        return str(candidate), "AF_UNIX", candidate
+
+    tmp_dir = Path(tempfile.gettempdir())
+    if len(str(tmp_dir).encode("utf-8")) > 60:
+        tmp_dir = Path("/tmp")
+    sock_path = tmp_dir / f"maacp-t-{secrets.token_hex(6)}.sock"
+    if len(str(sock_path).encode("utf-8")) > _MAX_UNIX_SOCKET_BYTES:
+        sock_path = Path("/tmp") / f"maacp-t-{secrets.token_hex(6)}.sock"
+    return str(sock_path), "AF_UNIX", sock_path
 
 
 def _send_and_await_response(
@@ -254,12 +276,7 @@ def test_worker_runtime_propagates_deferred_load_error() -> None:
 
 def test_worker_subprocess_exits_with_70_when_stdin_lifeline_closes(tmp_path: Path) -> None:
     authkey = secrets.token_bytes(32)
-    if sys.platform == "win32":
-        address = rf"\\.\pipe\maacp-lifeline-{os.getpid()}-{secrets.token_hex(4)}"
-        family = "AF_PIPE"
-    else:
-        address = str(tmp_path / "lifeline.sock")
-        family = "AF_UNIX"
+    address, family, sock_path = _make_ipc_address("lifeline", tmp_path)
 
     env = dict(os.environ)
     env["MAACP_IPC_ADDRESS"] = address
@@ -267,79 +284,82 @@ def test_worker_subprocess_exits_with_70_when_stdin_lifeline_closes(tmp_path: Pa
     env["MAACP_CORE_BACKEND"] = "fake"
     env["MAACP_WORKER_PPID"] = str(os.getpid())
 
-    with Listener(address, family=family, authkey=authkey) as listener:
-        proc = subprocess.Popen(
-            [sys.executable, "-m", "maacp.worker.main", "--instance", "lifeline-test"],
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            env=env,
-        )
-        try:
-            conn = listener.accept()
-            with conn:
-                send_frame(conn, RequestFrame(id=1, op=WorkerOp.PING))
-                pong = recv_frame(conn)
-                assert isinstance(pong, ResponseFrame) and pong.ok is True
+    try:
+        with Listener(address, family=family, authkey=authkey) as listener:
+            proc = subprocess.Popen(
+                [sys.executable, "-m", "maacp.worker.main", "--instance", "lifeline-test"],
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                env=env,
+            )
+            try:
+                conn = listener.accept()
+                with conn:
+                    send_frame(conn, RequestFrame(id=1, op=WorkerOp.PING))
+                    pong = recv_frame(conn)
+                    assert isinstance(pong, ResponseFrame) and pong.ok is True
 
-                # Close stdin pipe to simulate abrupt parent death
-                assert proc.stdin is not None
-                proc.stdin.close()
+                    # Close stdin pipe to simulate abrupt parent death
+                    assert proc.stdin is not None
+                    proc.stdin.close()
 
-                rc = proc.wait(timeout=5.0)
-                assert rc == LIFELINE_EXIT_CODE
-        finally:
-            if proc.poll() is None:
-                proc.kill()
-                proc.wait(timeout=5.0)
+                    rc = proc.wait(timeout=5.0)
+                    assert rc == LIFELINE_EXIT_CODE
+            finally:
+                if proc.poll() is None:
+                    proc.kill()
+                    proc.wait(timeout=5.0)
+    finally:
+        if sock_path is not None:
+            sock_path.unlink(missing_ok=True)
 
 
 def test_worker_subprocess_hang_after_blocks_ping(tmp_path: Path) -> None:
     authkey = secrets.token_bytes(32)
-    if sys.platform == "win32":
-        address = rf"\\.\pipe\maacp-hang-{os.getpid()}-{secrets.token_hex(4)}"
-        family = "AF_PIPE"
-    else:
-        address = str(tmp_path / "hang.sock")
-        family = "AF_UNIX"
+    address, family, sock_path = _make_ipc_address("hang", tmp_path)
 
     env = dict(os.environ)
     env["MAACP_IPC_ADDRESS"] = address
     env["MAACP_IPC_AUTHKEY"] = authkey.hex()
     env["MAACP_CORE_BACKEND"] = "fake:hang_after=1"
 
-    with Listener(address, family=family, authkey=authkey) as listener:
-        proc = subprocess.Popen(
-            [sys.executable, "-m", "maacp.worker.main", "--instance", "hang-test"],
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            env=env,
-        )
-        try:
-            conn = listener.accept()
-            with conn:
-                send_frame(conn, RequestFrame(id=1, op=WorkerOp.RUN, args={"type": "Fight"}))
-                # Consume run response + first event before hang triggers
-                saw_run_res = False
-                saw_first_evt = False
-                deadline = time.monotonic() + 3.0
-                while not (saw_run_res and saw_first_evt) and time.monotonic() < deadline:
-                    if conn.poll(0.2):
-                        frame = recv_frame(conn)
-                        if isinstance(frame, ResponseFrame) and frame.id == 1:
-                            saw_run_res = True
-                        elif isinstance(frame, EventFrame):
-                            saw_first_evt = True
-                assert saw_run_res and saw_first_evt
+    try:
+        with Listener(address, family=family, authkey=authkey) as listener:
+            proc = subprocess.Popen(
+                [sys.executable, "-m", "maacp.worker.main", "--instance", "hang-test"],
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                env=env,
+            )
+            try:
+                conn = listener.accept()
+                with conn:
+                    send_frame(conn, RequestFrame(id=1, op=WorkerOp.RUN, args={"type": "Fight"}))
+                    # Consume run response + first event before hang triggers
+                    saw_run_res = False
+                    saw_first_evt = False
+                    deadline = time.monotonic() + 3.0
+                    while not (saw_run_res and saw_first_evt) and time.monotonic() < deadline:
+                        if conn.poll(0.2):
+                            frame = recv_frame(conn)
+                            if isinstance(frame, ResponseFrame) and frame.id == 1:
+                                saw_run_res = True
+                            elif isinstance(frame, EventFrame):
+                                saw_first_evt = True
+                    assert saw_run_res and saw_first_evt
 
-                # Give playback thread a brief moment to enter hung state
-                time.sleep(0.05)
-                send_frame(conn, RequestFrame(id=2, op=WorkerOp.PING))
-                # Worker is hung -> must NOT reply to ping within 0.3s
-                assert conn.poll(0.3) is False
-        finally:
-            proc.kill()
-            proc.wait(timeout=5.0)
-            if proc.stdin is not None:
-                proc.stdin.close()
+                    # Give playback thread a brief moment to enter hung state
+                    time.sleep(0.05)
+                    send_frame(conn, RequestFrame(id=2, op=WorkerOp.PING))
+                    # Worker is hung -> must NOT reply to ping within 0.3s
+                    assert conn.poll(0.3) is False
+            finally:
+                proc.kill()
+                proc.wait(timeout=5.0)
+                if proc.stdin is not None:
+                    proc.stdin.close()
+    finally:
+        if sock_path is not None:
+            sock_path.unlink(missing_ok=True)

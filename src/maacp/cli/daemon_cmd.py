@@ -6,9 +6,9 @@ Implements ARCHITECTURE.md §2.4–§2.7 and §10.
 
 from __future__ import annotations
 
-import contextlib
 import json
 import logging
+import os
 import threading
 import time
 from collections.abc import Callable
@@ -213,79 +213,86 @@ def follow_log_file(
     output_fn: Callable[[str], None] = click.echo,
     stop_event: threading.Event | None = None,
 ) -> None:
-    """Tail and follow a log file across platforms, surviving truncation and rotation."""
+    """Tail and follow a log file across platforms without holding an open file handle.
+
+    Tracks only `(file_id, byte_offset)` between polls and opens/seeks/reads/closes
+    briefly on each update so Windows log rotation (`os.rename`) never fails with
+    `PermissionError: [WinError 32]`.
+    """
     min_rank = _LEVEL_RANK.get(level.upper()) if level else None
     initial_lines, offset, file_id = tail_log_lines(path, tail=tail, level=level)
     for ln in initial_lines:
         output_fn(ln)
 
-    fh: Any = None
-    buf = ""
+    pending = b""
+    interval = max(0.02, float(poll_interval_s))
 
-    def _open_at(target_offset: int) -> None:
-        nonlocal fh, offset, file_id
-        if fh is not None:
-            with contextlib.suppress(OSError):
-                fh.close()
-            fh = None
-        if not path.is_file():
+    def _flush_pending() -> None:
+        nonlocal pending
+        if not pending:
+            return
+        trailing = pending.decode("utf-8", errors="replace").rstrip("\r")
+        pending = b""
+        if _line_matches_level(trailing, min_rank):
+            output_fn(trailing)
+
+    def _poll_once() -> None:
+        nonlocal offset, file_id, pending
+        try:
+            st = path.stat()
+        except FileNotFoundError:
+            _flush_pending()
             file_id = None
             offset = 0
             return
-        try:
-            st = path.stat()
-            fh = path.open("rb")
-            fh.seek(min(target_offset, st.st_size))
-            offset = fh.tell()
-            file_id = (st.st_dev, st.st_ino)
         except OSError:
-            fh = None
-
-    def _drain_current() -> None:
-        nonlocal offset, buf
-        if fh is None:
             return
-        chunk = fh.read()
+
+        new_id = (st.st_dev, st.st_ino)
+        rotated = file_id is not None and new_id != file_id
+        truncated = st.st_size < offset
+
+        if rotated or truncated:
+            _flush_pending()
+            offset = 0
+            file_id = new_id
+        elif file_id is None:
+            file_id = new_id
+            offset = 0
+
+        if st.st_size <= offset:
+            return
+
+        try:
+            with path.open("rb") as fh:
+                fst = os.fstat(fh.fileno())
+                opened_id = (fst.st_dev, fst.st_ino)
+                if file_id is not None and opened_id != file_id:
+                    _flush_pending()
+                    offset = 0
+                    file_id = opened_id
+                elif fst.st_size < offset:
+                    _flush_pending()
+                    offset = 0
+                fh.seek(offset)
+                chunk = fh.read()
+                offset = fh.tell()
+        except OSError:
+            return
+
         if not chunk:
             return
-        offset = fh.tell()
-        buf += chunk.decode("utf-8", errors="replace")
-        while "\n" in buf:
-            line, buf = buf.split("\n", 1)
-            line = line.rstrip("\r")
+
+        pending += chunk
+        while b"\n" in pending:
+            raw_line, pending = pending.split(b"\n", 1)
+            line = raw_line.decode("utf-8", errors="replace").rstrip("\r")
             if _line_matches_level(line, min_rank):
                 output_fn(line)
 
-    _open_at(offset)
-    interval = max(0.02, float(poll_interval_s))
-
     try:
         while stop_event is None or not stop_event.is_set():
-            try:
-                st = path.stat()
-                new_id = (st.st_dev, st.st_ino)
-                rotated = file_id is not None and new_id != file_id
-                truncated = st.st_size < offset
-            except OSError:
-                rotated = False
-                truncated = False
-                st = None
-
-            if fh is None and st is not None:
-                _open_at(0)
-
-            _drain_current()
-
-            if rotated or truncated:
-                # Emit any trailing partial line before switching to rotated file
-                if buf:
-                    trailing = buf.rstrip("\r")
-                    buf = ""
-                    if _line_matches_level(trailing, min_rank):
-                        output_fn(trailing)
-                _open_at(0)
-                _drain_current()
-
+            _poll_once()
             if stop_event is not None:
                 if stop_event.wait(timeout=interval):
                     break
@@ -293,10 +300,6 @@ def follow_log_file(
                 time.sleep(interval)
     except KeyboardInterrupt:
         return
-    finally:
-        if fh is not None:
-            with contextlib.suppress(OSError):
-                fh.close()
 
 
 @click.group(name="daemon")
