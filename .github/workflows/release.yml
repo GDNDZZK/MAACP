@@ -255,12 +255,16 @@ jobs:
           from pathlib import Path
 
           dist_dir = Path("dist")
+          # `uv build` writes a `dist/.gitignore` helper file; strip hidden dotfiles
+          # before generating checksums and uploading GitHub Release assets.
+          for dotfile in list(dist_dir.glob(".*")):
+              if dotfile.is_file():
+                  dotfile.unlink()
           artifacts = sorted(
               p for p in dist_dir.iterdir()
-              if p.is_file() and p.name != "SHA256SUMS.txt"
+              if p.is_file() and not p.name.startswith(".") and p.name != "SHA256SUMS.txt"
           )
           assert len(artifacts) == 4, f"Expected 4 release artifacts, found: {[p.name for p in artifacts]}"
-
           lines: list[str] = []
           for artifact in artifacts:
               digest = hashlib.sha256(artifact.read_bytes()).hexdigest()
