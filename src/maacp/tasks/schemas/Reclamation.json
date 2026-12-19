@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "maa://schema/task/Reclamation",
+  "title": "Reclamation",
+  "description": "生息演算任务参数，支持 Fire（沙中之火）、Tales（沙洲遗闻）、RelaunchAnchor（重返锚点）。",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "enable": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "是否启用本任务。"
+    },
+    "theme": {
+      "type": "string",
+      "enum": ["Fire", "Tales", "RelaunchAnchor"],
+      "default": "Tales",
+      "runtime_mutable": true,
+      "description": "生息演算主题：Fire / Tales / RelaunchAnchor。"
+    },
+    "mode": {
+      "type": "integer",
+      "enum": [0, 1, 16, 32, 48],
+      "default": 0,
+      "runtime_mutable": true,
+      "description": "运行模式：Tales/Fire 使用 0 或 1；RelaunchAnchor 使用 16、32 或 48。"
+    },
+    "tools_to_craft": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "runtime_mutable": true,
+      "description": "需要制造的支援道具名称列表。"
+    },
+    "clear_store": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否清空商店。"
+    },
+    "increment_mode": {
+      "type": "integer",
+      "enum": [0, 1],
+      "default": 0,
+      "runtime_mutable": true,
+      "description": "制造数量递增方式（0 或 1）。"
+    },
+    "num_craft_batches": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16,
+      "runtime_mutable": true,
+      "description": "制造批次数量（默认 16）。"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "theme": { "enum": ["Tales", "Fire"] } },
+        "required": ["theme"]
+      },
+      "then": {
+        "properties": { "mode": { "enum": [0, 1] } }
+      }
+    },
+    {
+      "if": {
+        "properties": { "theme": { "const": "RelaunchAnchor" } },
+        "required": ["theme"]
+      },
+      "then": {
+        "properties": { "mode": { "enum": [16, 32, 48] } },
+        "required": ["mode"]
+      }
+    },
+    {
+      "if": {
+        "properties": { "mode": { "enum": [16, 32, 48] } },
+        "required": ["mode"]
+      },
+      "then": {
+        "properties": { "theme": { "const": "RelaunchAnchor" } },
+        "required": ["theme"]
+      }
+    }
+  ]
+}

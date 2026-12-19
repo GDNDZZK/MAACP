@@ -1,0 +1,4 @@
+{"msg": 10001, "details": {"taskchain": "Reclamation", "taskid": 1}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "Reclamation", "taskid": 1, "details": {"task": "ReclamationAlgorithmStart", "exec_times": 1}}, "delay_ms": 0}
+{"msg": 20000, "details": {"class": "ReclamationTask", "subtask": "ReclamationTask", "what": "NavigationFailed", "taskchain": "Reclamation", "taskid": 1, "details": {}}, "delay_ms": 0}
+{"msg": 10000, "details": {"taskchain": "Reclamation", "taskid": 1, "error": "NavigationFailed"}, "delay_ms": 0}

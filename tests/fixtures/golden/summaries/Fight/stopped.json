@@ -1,0 +1,36 @@
+{
+  "status": "stopped",
+  "Fight": {
+    "stage": {
+      "code": "1-7",
+      "id": "main_01-07"
+    },
+    "runs": 1,
+    "medicine_used": 0,
+    "stone_used": 0,
+    "series_seen": [
+      1
+    ],
+    "drops_total": [
+      {
+        "item_id": "30012",
+        "name": "固源岩",
+        "quantity": 1
+      }
+    ],
+    "per_run": [
+      {
+        "stars": 3,
+        "drops": [
+          {
+            "item_id": "30012",
+            "name": "固源岩",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "annihilation_weekly": null,
+    "stop_reason": "stopped"
+  }
+}

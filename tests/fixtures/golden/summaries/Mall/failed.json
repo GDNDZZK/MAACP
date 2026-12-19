@@ -1,0 +1,9 @@
+{
+  "status": "failed",
+  "Mall": {
+    "visited_friends": true,
+    "shopping_done": false,
+    "purchase_clicks": 0,
+    "credit_fight_done": false
+  }
+}

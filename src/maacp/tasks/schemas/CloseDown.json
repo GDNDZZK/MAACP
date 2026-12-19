@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "maa://schema/task/CloseDown",
+  "title": "CloseDown",
+  "description": "关闭游戏客户端。",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["client_type"],
+  "properties": {
+    "enable": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "是否启用本任务。"
+    },
+    "client_type": {
+      "type": "string",
+      "enum": ["Official", "Bilibili", "txwy", "YoStarEN", "YoStarJP", "YoStarKR"],
+      "runtime_mutable": true,
+      "description": "客户端渠道类型。"
+    }
+  }
+}

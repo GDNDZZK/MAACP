@@ -1,0 +1,47 @@
+{
+  "status": "succeeded",
+  "Fight": {
+    "stage": {
+      "code": "1-7",
+      "id": "main_01-07"
+    },
+    "runs": 2,
+    "medicine_used": 1,
+    "stone_used": 0,
+    "series_seen": [
+      1,
+      2
+    ],
+    "drops_total": [
+      {
+        "item_id": "30012",
+        "name": "固源岩",
+        "quantity": 3
+      }
+    ],
+    "per_run": [
+      {
+        "stars": 3,
+        "drops": [
+          {
+            "item_id": "30012",
+            "name": "固源岩",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "stars": 3,
+        "drops": [
+          {
+            "item_id": "30012",
+            "name": "固源岩",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "annihilation_weekly": null,
+    "stop_reason": "times_reached"
+  }
+}

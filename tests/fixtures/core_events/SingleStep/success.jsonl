@@ -1,0 +1,6 @@
+{"msg": 10001, "details": {"taskchain": "SingleStep", "taskid": 1}, "delay_ms": 0}
+{"msg": 20003, "details": {"what": "StageInfo", "taskchain": "SingleStep", "taskid": 1, "details": {"name": "main_01-07"}}, "delay_ms": 0}
+{"msg": 20003, "details": {"what": "SingleStepAction", "taskchain": "SingleStep", "taskid": 1, "details": {"type": "Deploy", "name": "棘刺"}}, "delay_ms": 0}
+{"msg": 20003, "details": {"what": "SingleStepAction", "taskchain": "SingleStep", "taskid": 1, "details": {"type": "SpeedUp"}}, "delay_ms": 0}
+{"msg": 20003, "details": {"what": "SingleStepAction", "taskchain": "SingleStep", "taskid": 1, "details": {"type": "SkillDaemon"}}, "delay_ms": 0}
+{"msg": 10002, "details": {"taskchain": "SingleStep", "taskid": 1}, "delay_ms": 0}

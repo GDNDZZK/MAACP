@@ -1,0 +1,6 @@
+{"msg": 10001, "details": {"taskchain": "Copilot", "taskid": 1}, "delay_ms": 0}
+{"msg": 20003, "details": {"what": "StageInfo", "taskchain": "Copilot", "taskid": 1, "details": {"name": "main_01-07", "map_size": [11, 7]}}, "delay_ms": 0}
+{"msg": 20003, "details": {"what": "CopilotPrecheckFile", "taskchain": "Copilot", "taskid": 1, "details": {"missing_opers": []}}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "Copilot", "taskid": 1, "details": {"task": "MissionCompletedFlag", "exec_times": 1}}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "Copilot", "taskid": 1, "details": {"task": "MissionCompletedFlag", "exec_times": 2}}, "delay_ms": 0}
+{"msg": 10002, "details": {"taskchain": "Copilot", "taskid": 1}, "delay_ms": 0}

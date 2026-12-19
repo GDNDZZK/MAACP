@@ -1,0 +1,6 @@
+{"msg":10001,"details":{"taskid":1,"taskchain":"Fight"},"delay_ms":0}
+{"msg":20001,"details":{"taskid":1,"taskchain":"Fight","subtask":"ProcessTask","class":"ProcessTask","details":{"task":"StartButton2","exec_times":1}},"delay_ms":0}
+{"msg":20002,"details":{"taskid":1,"taskchain":"Fight","subtask":"ProcessTask","class":"ProcessTask","details":{"task":"StartButton2","exec_times":1}},"delay_ms":0}
+{"msg":20003,"details":{"taskid":1,"taskchain":"Fight","what":"StageDrops","details":{"stage":{"stageCode":"1-7","stageId":"main_01-07"},"stars":3,"cur_times":1,"drops":[{"itemId":"30012","itemName":"固源岩","quantity":1}],"stats":[{"itemId":"30012","itemName":"固源岩","quantity":1}]}},"delay_ms":0}
+{"msg":10004,"details":{"taskid":1,"taskchain":"Fight"},"delay_ms":0}
+{"msg":3,"details":{"taskid":1,"taskchain":"Fight"},"delay_ms":0}

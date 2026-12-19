@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "maa://schema/task/StrongholdProtocol",
+  "title": "StrongholdProtocol",
+  "description": "卫戍协议任务参数。theme / target / runs / attempts 仅在 mode=badge 时生效；按验证项 V6 主路径，运行中所有参数默认不可变。",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "enable": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": false,
+      "description": "是否启用本任务（运行中不可变）。"
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["score", "badge"],
+      "default": "badge",
+      "runtime_mutable": false,
+      "description": "运行模式：score（刷分）或 badge（刷徽章）。"
+    },
+    "theme": {
+      "type": "string",
+      "enum": ["Regulation", "Alliance"],
+      "default": "Regulation",
+      "runtime_mutable": false,
+      "description": "主题：Regulation 或 Alliance（仅 mode=badge 生效）。"
+    },
+    "target": {
+      "type": "integer",
+      "enum": [3, 6],
+      "default": 3,
+      "runtime_mutable": false,
+      "description": "目标层数：3 或 6（仅 mode=badge 生效）。"
+    },
+    "runs": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 60,
+      "runtime_mutable": false,
+      "description": "目标完成局数（>= 1，仅 mode=badge 生效）。"
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "runtime_mutable": false,
+      "description": "最大尝试次数（>= 0，0 表示不限，仅 mode=badge 生效）。"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{"msg":10001,"details":{"taskid":1,"taskchain":"OperBox"},"delay_ms":0}
+{"msg":20003,"details":{"taskid":1,"taskchain":"OperBox","what":"OperBoxInfo","details":{"done":false,"all_opers":[{"id":"char_172_svrash","name":"银灰","rarity":6,"own":true}],"own_opers":[{"id":"char_172_svrash","name":"银灰","rarity":6,"own":true,"elite":2,"level":90,"potential":6}]}},"delay_ms":0}
+{"msg":10004,"details":{"taskid":1,"taskchain":"OperBox"},"delay_ms":0}
+{"msg":3,"details":{"taskid":1,"taskchain":"OperBox"},"delay_ms":0}

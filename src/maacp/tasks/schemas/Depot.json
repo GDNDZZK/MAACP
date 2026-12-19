@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "maa://schema/task/Depot",
+  "title": "Depot",
+  "description": "仓库识别：扫描游戏内仓库材料并持久化为 depot_ref 快照（可供 depot_export 导出）。",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "enable": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "是否启用本任务。"
+    }
+  }
+}

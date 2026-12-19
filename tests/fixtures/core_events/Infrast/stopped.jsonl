@@ -1,0 +1,4 @@
+{"msg":10001,"details":{"taskid":1,"taskchain":"Infrast"},"delay_ms":0}
+{"msg":20003,"details":{"taskid":1,"taskchain":"Infrast","what":"EnterFacility","details":{"facility":"Control","index":0}},"delay_ms":0}
+{"msg":10004,"details":{"taskid":1,"taskchain":"Infrast"},"delay_ms":0}
+{"msg":3,"details":{"taskid":1,"taskchain":"Infrast"},"delay_ms":0}

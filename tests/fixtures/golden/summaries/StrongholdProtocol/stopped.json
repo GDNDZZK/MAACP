@@ -1,0 +1,18 @@
+{
+  "task_type": "StrongholdProtocol",
+  "scenario": "stopped",
+  "status": "stopped",
+  "params": {
+    "mode": "badge",
+    "theme": "Alliance",
+    "target": 6,
+    "runs": 10,
+    "attempts": 5
+  },
+  "summary": {
+    "mode": "badge",
+    "theme": "Alliance",
+    "wins": 1,
+    "attempts": 2
+  }
+}

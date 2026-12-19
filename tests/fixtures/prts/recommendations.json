@@ -1,0 +1,104 @@
+{
+  "status_code": 200,
+  "data": {
+    "generated_at": "2026-12-19T00:00:00.001620",
+    "algorithm_version": 3,
+    "operation_count": 16977,
+    "family_count": 13884,
+    "invalid_count": 1103,
+    "categories": ["主题曲", "活动关卡", "资源收集"],
+    "activities": ["第一章 黑暗时代·下", "画中人·复刻"],
+    "stages": [
+      {
+        "id": "main_01-07",
+        "name": "1-7 暴君",
+        "category": "主题曲",
+        "activity": "第一章 黑暗时代·下"
+      },
+      {
+        "id": "act16d5_ex07#f#",
+        "name": "WR-EX-7 迷途",
+        "category": "活动关卡",
+        "activity": "画中人·复刻"
+      }
+    ],
+    "recommendations": [
+      {
+        "operator": {
+          "id": "char_1046_sbell2",
+          "name": "圣聆初雪",
+          "role": "Caster",
+          "rarity": 6,
+          "modules": [0, 2]
+        },
+        "score": 5.516,
+        "stage_count": 712,
+        "family_count": 1967,
+        "recent_stage_count": 702,
+        "recent_family_count": 1711,
+        "status": "CURRENT",
+        "branches": [
+          {
+            "target": {"elite": 2, "level": 90, "skill": 2, "skill_level": 10, "module": 2},
+            "usage_share": 0.693,
+            "coverage": 1.0,
+            "level_data_ratio": 0.46,
+            "skill_data_ratio": 0.95,
+            "module_data_ratio": 1.0
+          }
+        ],
+        "sources": [
+          {
+            "id": 84751,
+            "title": "画中人·复刻 - WR-EX-7 - 迷途",
+            "stage_id": "act16d5_ex07#f#",
+            "first_published_at": "2026-02-24T00:22:19.305",
+            "likes": 493,
+            "dislikes": 1,
+            "views": 1696,
+            "quality": 0.988,
+            "alternative": false
+          }
+        ]
+      },
+      {
+        "operator": {
+          "id": "char_421_crow",
+          "name": "羽毛笔",
+          "role": "Warrior",
+          "rarity": 5,
+          "modules": [0, 1]
+        },
+        "score": 3.21,
+        "stage_count": 210,
+        "family_count": 430,
+        "recent_stage_count": 88,
+        "recent_family_count": 120,
+        "status": "CURRENT",
+        "branches": [
+          {
+            "target": {"elite": 2, "level": 60, "skill": 1, "skill_level": 10},
+            "usage_share": 0.8,
+            "coverage": 0.95,
+            "level_data_ratio": 0.5,
+            "skill_data_ratio": 0.8,
+            "module_data_ratio": 0.0
+          }
+        ],
+        "sources": [
+          {
+            "id": 20304,
+            "title": "羽毛笔单人1-7带信赖",
+            "stage_id": "main_01-07",
+            "first_published_at": "2026-12-18T13:10:56",
+            "likes": 42,
+            "dislikes": 1,
+            "views": 1024,
+            "quality": 0.9,
+            "alternative": false
+          }
+        ]
+      }
+    ]
+  }
+}

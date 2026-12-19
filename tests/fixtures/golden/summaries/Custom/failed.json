@@ -1,0 +1,12 @@
+{
+  "task_type": "Custom",
+  "scenario": "failed",
+  "status": "failed",
+  "params": {
+    "task_names": ["NonExistentTask"]
+  },
+  "summary": {
+    "task_names": ["NonExistentTask"],
+    "gacha_requested": false
+  }
+}

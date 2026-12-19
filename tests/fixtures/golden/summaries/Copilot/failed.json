@@ -1,0 +1,28 @@
+{
+  "task_type": "Copilot",
+  "scenario": "failed",
+  "status": "failed",
+  "params": {
+    "filename": "/tmp/copilot_12_17.json"
+  },
+  "common_extra": {
+    "screenshots": [
+      "maa://run/run_01JTEST/screenshot/0"
+    ]
+  },
+  "summary": {
+    "items": [
+      {
+        "stage_name": "main_12-17",
+        "map_size": [12, 8],
+        "result": "fail",
+        "unsupported_level": true
+      }
+    ],
+    "loops_done": 0,
+    "formation": {
+      "missing_opers": ["伊内丝"]
+    },
+    "failed_screenshot": "maa://run/run_01JTEST/screenshot/0"
+  }
+}

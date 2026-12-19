@@ -1,0 +1,4 @@
+{"msg":10001,"details":{"taskid":1,"taskchain":"OperBox"},"delay_ms":0}
+{"msg":20000,"details":{"taskid":1,"taskchain":"OperBox","subtask":"OperBoxTask","class":"OperBoxTask","details":{"why":"Failed to scroll operator list"}},"delay_ms":0}
+{"msg":10000,"details":{"taskid":1,"taskchain":"OperBox","error":"OperBoxError"},"delay_ms":0}
+{"msg":3,"details":{"taskid":1,"taskchain":"OperBox"},"delay_ms":0}

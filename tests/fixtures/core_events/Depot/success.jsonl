@@ -1,0 +1,5 @@
+{"msg":10001,"details":{"taskid":1,"taskchain":"Depot"},"delay_ms":0}
+{"msg":20003,"details":{"taskid":1,"taskchain":"Depot","what":"DepotInfo","details":{"done":false,"data":"{\"arkplanner\": {\"@type\": \"@penguin-statistics/depot\", \"items\": [{\"id\": \"30012\", \"have\": 120, \"name\": \"固源岩\"}]}}"}},"delay_ms":0}
+{"msg":20003,"details":{"taskid":1,"taskchain":"Depot","what":"DepotInfo","details":{"done":true,"data":"{\"arkplanner\": {\"@type\": \"@penguin-statistics/depot\", \"items\": [{\"id\": \"30012\", \"have\": 245, \"name\": \"固源岩\"}, {\"id\": \"30022\", \"have\": 88, \"name\": \"糖\"}, {\"id\": \"30062\", \"have\": 19, \"name\": \"装置\"}]}, \"lolicon\": {\"30012\": 245, \"30022\": 88, \"30062\": 19}}"}},"delay_ms":0}
+{"msg":10002,"details":{"taskid":1,"taskchain":"Depot"},"delay_ms":0}
+{"msg":3,"details":{"taskid":1,"taskchain":"Depot"},"delay_ms":0}

@@ -1,0 +1,21 @@
+{
+  "status_code": 200,
+  "data": {
+    "has_next": true,
+    "page": 1464,
+    "total": 2927,
+    "data": [
+      {
+        "id": 61525,
+        "name": "绿野幻梦 - DV1-8 EX1-7",
+        "description": "完整活动作业合集\u200b\n不含DV-S",
+        "creator_id": "56771",
+        "creator": "XHuangGe",
+        "status": "PUBLIC",
+        "create_time": "2026-12-18T23:09:28",
+        "update_time": "2026-12-19T01:03:25",
+        "copilot_ids": [20304, 20305, 999999999]
+      }
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "status_code": 200,
+  "data": {
+    "version": "dd574f752286c4e34d7356f85aedd0f9",
+    "levels": [
+      {
+        "level_id": "obt/main/level_main_01-07",
+        "stage_id": "main_01-07",
+        "cat_one": "主题曲",
+        "cat_two": "第一章 黑暗时代·下",
+        "cat_three": "1-7",
+        "name": "暴君"
+      },
+      {
+        "level_id": "obt/main/level_main_01-07",
+        "stage_id": "main_01-07#f#",
+        "cat_one": "主题曲",
+        "cat_two": "第一章 黑暗时代·下",
+        "cat_three": "1-7",
+        "name": "暴君"
+      },
+      {
+        "level_id": "obt/main/level_main_04-06",
+        "stage_id": "main_04-06",
+        "cat_one": "主题曲",
+        "cat_two": "第四章 急性衰竭",
+        "cat_three": "4-6",
+        "name": "少见多怪"
+      },
+      {
+        "level_id": "obt/main/level_main_10-01",
+        "stage_id": "main_10-01",
+        "cat_one": "主题曲",
+        "cat_two": "第十章 破碎日冕",
+        "cat_three": "10-2（标准）",
+        "name": "抢夺目标"
+      },
+      {
+        "level_id": "obt/main/level_tough_10-01",
+        "stage_id": "tough_10-01",
+        "cat_one": "主题曲",
+        "cat_two": "第十章 破碎日冕",
+        "cat_three": "10-2（磨难）",
+        "name": "抢夺目标"
+      },
+      {
+        "level_id": "obt/hard/level_hard_07-01",
+        "stage_id": "hard_07-01",
+        "cat_one": "主题曲",
+        "cat_two": "第七章 苦难摇篮",
+        "cat_three": "H7-1",
+        "name": "星火行动-1"
+      },
+      {
+        "level_id": "obt/weekly/level_weekly_melee_6",
+        "stage_id": "wk_melee_6",
+        "cat_one": "资源收集",
+        "cat_two": "货物运送",
+        "cat_three": "CE-6",
+        "name": "实验原件押运"
+      },
+      {
+        "level_id": "activities/a001/level_a001_01",
+        "stage_id": "a001_01",
+        "cat_one": "活动关卡",
+        "cat_two": "骑兵与猎人·复刻",
+        "cat_three": "GT-1",
+        "name": "日正当中"
+      },
+      {
+        "level_id": "activities/a001/level_a001_02",
+        "stage_id": "a001_02",
+        "cat_one": "活动关卡",
+        "cat_two": "骑兵与猎人·复刻",
+        "cat_three": "GT-2",
+        "name": "察言观色"
+      },
+      {
+        "level_id": "activities/act1/level_act1_ex01",
+        "stage_id": "act1_ex01",
+        "cat_one": "活动关卡",
+        "cat_two": "活动甲",
+        "cat_three": "EX-1",
+        "name": "初阵"
+      },
+      {
+        "level_id": "activities/act2/level_act2_ex01",
+        "stage_id": "act2_ex01",
+        "cat_one": "活动关卡",
+        "cat_two": "活动乙·复刻",
+        "cat_three": "EX-1",
+        "name": "再阵"
+      }
+    ]
+  }
+}

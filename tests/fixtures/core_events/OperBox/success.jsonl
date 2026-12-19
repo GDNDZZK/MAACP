@@ -1,0 +1,5 @@
+{"msg":10001,"details":{"taskid":1,"taskchain":"OperBox"},"delay_ms":0}
+{"msg":20003,"details":{"taskid":1,"taskchain":"OperBox","what":"OperBoxInfo","details":{"done":false,"all_opers":[{"id":"char_172_svrash","name":"银灰","rarity":6,"own":true}],"own_opers":[{"id":"char_172_svrash","name":"银灰","rarity":6,"own":true,"elite":2,"level":90,"potential":6}]}},"delay_ms":0}
+{"msg":20003,"details":{"taskid":1,"taskchain":"OperBox","what":"OperBoxInfo","details":{"done":true,"all_opers":[{"id":"char_172_svrash","name":"银灰","rarity":6,"own":true},{"id":"char_179_cgbird","name":"夜莺","rarity":6,"own":false},{"id":"char_002_amiya","name":"阿米娅","rarity":5,"own":true},{"id":"char_151_myrtle","name":"桃金娘","rarity":4,"own":true}],"own_opers":[{"id":"char_172_svrash","name":"银灰","rarity":6,"own":true,"elite":2,"level":90,"potential":6},{"id":"char_002_amiya","name":"阿米娅","rarity":5,"own":true,"elite":2,"level":80,"potential":6},{"id":"char_151_myrtle","name":"桃金娘","rarity":4,"own":true,"elite":1,"level":60,"potential":4}]}},"delay_ms":0}
+{"msg":10002,"details":{"taskid":1,"taskchain":"OperBox"},"delay_ms":0}
+{"msg":3,"details":{"taskid":1,"taskchain":"OperBox"},"delay_ms":0}

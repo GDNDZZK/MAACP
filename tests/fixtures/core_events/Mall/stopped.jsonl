@@ -1,0 +1,7 @@
+{"msg":10001,"details":{"taskid":1,"taskchain":"Mall"},"delay_ms":0}
+{"msg":20001,"details":{"taskid":1,"taskchain":"Mall","subtask":"ProcessTask","class":"ProcessTask","details":{"task":"VisitNextFriend","exec_times":1}},"delay_ms":0}
+{"msg":20002,"details":{"taskid":1,"taskchain":"Mall","subtask":"ProcessTask","class":"ProcessTask","details":{"task":"VisitNextFriend","exec_times":1}},"delay_ms":0}
+{"msg":20001,"details":{"taskid":1,"taskchain":"Mall","subtask":"ProcessTask","class":"ProcessTask","details":{"task":"BuyConfirm","exec_times":1}},"delay_ms":0}
+{"msg":20002,"details":{"taskid":1,"taskchain":"Mall","subtask":"ProcessTask","class":"ProcessTask","details":{"task":"BuyConfirm","exec_times":1}},"delay_ms":0}
+{"msg":10004,"details":{"taskid":1,"taskchain":"Mall"},"delay_ms":0}
+{"msg":3,"details":{"taskid":1,"taskchain":"Mall"},"delay_ms":0}

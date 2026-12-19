@@ -1,0 +1,23 @@
+{
+  "status_code": 200,
+  "data": {
+    "id": 20304,
+    "type": "PRTS",
+    "upload_time": "2026-12-18T13:10:56",
+    "uploader_id": "1",
+    "uploader": "dragove",
+    "views": 1025,
+    "hot_score": 13.37,
+    "available": true,
+    "rating_level": 8,
+    "not_enough_rating": false,
+    "rating_ratio": 0.85,
+    "rating_type": 0,
+    "comments_count": 2,
+    "content": "{\"version\":3,\"stage_name\":\"main_01-07\",\"difficulty\":1,\"minimum_required\":\"v4.0.0\",\"doc\":{\"title\":\"羽毛笔单人1-7带信赖\",\"details\":\"开发组测试用作业，可能能用\"},\"opers\":[{\"name\":\"羽毛笔\",\"skill\":1,\"skill_usage\":0,\"requirements\":{\"elite\":2,\"level\":40,\"skill_level\":7}}],\"groups\":[],\"actions\":[{\"type\":\"Deploy\",\"name\":\"羽毛笔\",\"location\":[4,4],\"direction\":\"Left\"},{\"type\":\"SpeedUp\"},{\"type\":\"SkillDaemon\"}]}",
+    "like": 42,
+    "dislike": 1,
+    "comment_status": "ENABLED",
+    "status": "PUBLIC"
+  }
+}

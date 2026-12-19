@@ -1,0 +1,6 @@
+{"msg": 10001, "details": {"taskchain": "StrongholdProtocol", "taskid": 1}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "StrongholdProtocol", "taskid": 1, "details": {"task": "StrongholdProtocolStart", "exec_times": 1}}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "StrongholdProtocol", "taskid": 1, "details": {"task": "StrongholdProtocolWin", "exec_times": 1}}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "StrongholdProtocol", "taskid": 1, "details": {"task": "StrongholdProtocolStart", "exec_times": 2}}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "StrongholdProtocol", "taskid": 1, "details": {"task": "StrongholdProtocolWin", "exec_times": 2}}, "delay_ms": 0}
+{"msg": 10002, "details": {"taskchain": "StrongholdProtocol", "taskid": 1}, "delay_ms": 0}

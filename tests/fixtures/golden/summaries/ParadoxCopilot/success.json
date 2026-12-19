@@ -1,0 +1,27 @@
+{
+  "task_type": "ParadoxCopilot",
+  "scenario": "success",
+  "status": "succeeded",
+  "params": {
+    "list": [
+      {"id": "30001", "filename": "/tmp/paradox_1.json"},
+      {"id": "30002", "filename": "/tmp/paradox_2.json"}
+    ]
+  },
+  "summary": {
+    "items": [
+      {
+        "id": "30001",
+        "filename": "/tmp/paradox_1.json",
+        "loaded": true,
+        "result": "win"
+      },
+      {
+        "id": "30002",
+        "filename": "/tmp/paradox_2.json",
+        "loaded": true,
+        "result": "win"
+      }
+    ]
+  }
+}

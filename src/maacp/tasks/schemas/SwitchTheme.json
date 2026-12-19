@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "maa://schema/task/SwitchTheme",
+  "title": "SwitchTheme",
+  "description": "主界面主题切换：按列表顺序切换游戏主界面主题（空数组则跳过）。",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["themes"],
+  "properties": {
+    "enable": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "是否启用本任务。"
+    },
+    "themes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "runtime_mutable": true,
+      "description": "要切换的主界面主题名称列表（空数组表示跳过）。"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "status": "succeeded",
+  "Mall": {
+    "visited_friends": true,
+    "shopping_done": true,
+    "purchase_clicks": 3,
+    "credit_fight_done": false
+  }
+}

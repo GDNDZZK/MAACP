@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "maa://schema/task/Mall",
+  "title": "Mall",
+  "description": "信用商店：访问好友收取信用点并按优先级与黑名单自动购买信用商店物品。",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "enable": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "是否启用本任务。"
+    },
+    "visit_friends": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "是否访问好友基建收取信用点。"
+    },
+    "shopping": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "是否购买信用商店物品。"
+    },
+    "buy_first": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "runtime_mutable": true,
+      "description": "优先购买物品名称列表。"
+    },
+    "blacklist": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "runtime_mutable": true,
+      "description": "黑名单物品名称列表（不购买）。"
+    },
+    "force_shopping_if_credit_full": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "信用溢出时是否无视黑名单强制消费。"
+    },
+    "only_buy_discount": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否仅购买打折商品。"
+    },
+    "reserve_max_credit": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "当信用点低于上限（300）时是否停止购买。"
+    },
+    "credit_fight": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否借用助战打信用作战。"
+    },
+    "formation_index": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4,
+      "default": 0,
+      "runtime_mutable": true,
+      "description": "信用作战使用的编队编号（0..4，0 表示不切换）。"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "maa://schema/task/VideoRecognition",
+  "title": "VideoRecognition",
+  "description": "视频识别作业任务参数：输入本机视频路径（mp4|mkv|avi|mov|flv|webm），结束后扫描生成的作业 JSON 并登记为 cop_ 引用。",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["filename"],
+  "properties": {
+    "enable": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "是否启用本任务。"
+    },
+    "filename": {
+      "type": "string",
+      "minLength": 1,
+      "runtime_mutable": false,
+      "description": "本机待识别视频文件路径（支持扩展名：mp4、mkv、avi、mov、flv、webm）。"
+    }
+  }
+}

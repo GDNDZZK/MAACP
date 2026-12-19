@@ -1,0 +1,63 @@
+{
+  "title": "243 标准两班倒",
+  "description": "早晚两班示例",
+  "plans": [
+    {
+      "name": "白班",
+      "period": [["08:00", "20:00"]],
+      "Fiammetta": {
+        "enable": true,
+        "target": "巫恋",
+        "order": "pre"
+      },
+      "drones": {
+        "enable": true,
+        "room": "trading",
+        "index": 1,
+        "order": "pre"
+      },
+      "rooms": {
+        "control": [
+          {"operators": ["令", "夕", "年", "阿米娅", "诗怀雅"]}
+        ],
+        "trading": [
+          {"operators": ["巫恋", "龙舌兰", "柏喙"], "product": "LMD"},
+          {"operators": ["但书", "能天使", "德克萨斯"], "product": "LMD"}
+        ],
+        "manufacture": [
+          {"operators": ["红云", "稀音", "帕拉斯"], "product": "Battle Record"},
+          {"operators": ["清流", "温蒂", "森蚺"], "product": "Pure Gold"}
+        ],
+        "power": [
+          {"operators": ["澄闪"]},
+          {"operators": ["格雷伊"]},
+          {"operators": ["雷蛇"]}
+        ],
+        "dormitory": [
+          {"autofill": true, "candidates": ["巫恋", "清流"]}
+        ],
+        "training": [
+          {"operatorsA": ["艾琳"], "operatorsB": ["棘刺"]}
+        ]
+      }
+    },
+    {
+      "name": "夜班",
+      "period": [["20:00", "08:00"]],
+      "drones": {
+        "enable": true,
+        "room": "manufacture",
+        "index": 1,
+        "order": "post"
+      },
+      "rooms": {
+        "trading": [
+          {"operators": ["银灰", "崖心", "初雪"], "product": "LMD"}
+        ],
+        "manufacture": [
+          {"operators": ["白面鸮", "赫默", "梅尔"], "product": "Pure Gold"}
+        ]
+      }
+    }
+  ]
+}

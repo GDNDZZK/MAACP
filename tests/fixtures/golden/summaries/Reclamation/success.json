@@ -1,0 +1,15 @@
+{
+  "task_type": "Reclamation",
+  "scenario": "success",
+  "status": "succeeded",
+  "params": {
+    "theme": "Tales",
+    "mode": 0
+  },
+  "summary": {
+    "theme": "Tales",
+    "mode": 0,
+    "loops": 2,
+    "crafted": 3
+  }
+}

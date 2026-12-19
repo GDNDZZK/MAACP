@@ -1,0 +1,30 @@
+{
+  "version": 3,
+  "stage_name": "main_01-07",
+  "minimum_required": "v4.0.0",
+  "custom_top_secret": "drop-me",
+  "doc": {
+    "title": "含未知字段作业",
+    "extra_doc_field": "drop-me"
+  },
+  "opers": [
+    {
+      "name": "山",
+      "skill": 2,
+      "unknown_oper_field": 123,
+      "requirements": {
+        "elite": 2,
+        "unknown_req_field": 99
+      }
+    }
+  ],
+  "actions": [
+    {
+      "type": "Deploy",
+      "name": "山",
+      "location": [5, 3],
+      "direction": "Right",
+      "injected_action_field": "drop-me"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "task_type": "Roguelike",
+  "scenario": "stopped",
+  "status": "stopped",
+  "params": {
+    "theme": "Phantom",
+    "mode": 1
+  },
+  "summary": {
+    "theme": "Phantom",
+    "mode": 1,
+    "explorations": 1,
+    "battles_won": 0,
+    "battles_lost": 0,
+    "abandoned": 1,
+    "invest_times": 0,
+    "invest_full": true,
+    "nodes": {
+      "trader": 1,
+      "safehouse": 0,
+      "encounter": 0,
+      "combat": 0,
+      "emergency": 0,
+      "dreadful_foe": 0
+    },
+    "collapsal_paradigms": [],
+    "routing_restarts": 0
+  }
+}

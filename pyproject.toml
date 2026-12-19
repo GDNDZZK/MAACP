@@ -1,0 +1,130 @@
+[project]
+name = "maacp"
+version = "1.0.0"
+description = "Atomic MAA (MaaAssistantArknights) + prts.plus MCP server"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE", "NOTICE"]
+authors = [
+  { name = "MAACP Contributors" },
+]
+keywords = ["mcp", "maa", "arknights", "prts", "automation", "fastmcp"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: GNU Affero General Public License v3",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Games/Entertainment",
+]
+dependencies = [
+  "fastmcp>=2.12,<3",
+  "httpx>=0.27",
+  "pydantic>=2.7",
+  "jsonschema>=4.22",
+  "platformdirs>=4.2",
+  "psutil>=6.0",
+  "filelock>=3.15",
+  "Pillow>=10.4",
+  "click>=8.1",
+  "tomli-w>=1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/GDNDZZK/MAACP"
+Repository = "https://github.com/GDNDZZK/MAACP"
+Issues = "https://github.com/GDNDZZK/MAACP/issues"
+
+[project.scripts]
+maacp = "maacp.cli.main:main"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "pytest-asyncio>=0.24",
+  "pytest-httpserver>=1.1",
+  "respx>=0.21",
+  "hypothesis>=6.100",
+  "syrupy>=4.6",
+  "ruff>=0.6",
+  "pyright>=1.1.380",
+  "coverage>=7.6",
+  "hatchling>=1.25",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "pytest-asyncio>=0.24",
+  "pytest-httpserver>=1.1",
+  "respx>=0.21",
+  "hypothesis>=6.100",
+  "syrupy>=4.6",
+  "ruff>=0.6",
+  "pyright>=1.1.380",
+  "coverage>=7.6",
+  "hatchling>=1.25",
+]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/maacp"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"skills" = "maacp/_skills"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+  "live_prts: live network contract tests against https://prts.maa.plus",
+  "live_github: live network tests against GitHub Releases API",
+  "live_mirrorchyan: live network tests against MirrorChyan API",
+  "native: native C ABI tests requiring a C compiler",
+  "lifecycle: daemon start/stop/orphan/security lifecycle tests",
+  "e2e: end-to-end tests requiring a real device or emulator",
+]
+addopts = "-m 'not live_prts and not live_github and not live_mirrorchyan and not e2e'"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+ignore = [
+  "RUF001", # Ambiguous unicode characters in strings (Chinese punctuation)
+  "RUF002", # Ambiguous unicode characters in docstrings (Chinese punctuation)
+  "RUF003", # Ambiguous unicode characters in comments (Chinese punctuation)
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["maacp"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["SIM300"]
+
+[tool.pyright]
+pythonVersion = "3.11"
+venvPath = "."
+venv = ".venv"
+include = ["src", "tests"]
+exclude = ["**/__pycache__", "build", "dist", ".venv"]
+typeCheckingMode = "standard"
+reportMissingImports = true
+reportUnusedImport = true
+reportUnnecessaryTypeIgnoreComment = "warning"
+
+[tool.coverage.run]
+source = ["src/maacp"]
+branch = true
+omit = ["src/maacp/_skills/*"]

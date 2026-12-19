@@ -1,0 +1,5 @@
+{"msg": 10001, "details": {"taskchain": "ParadoxCopilot", "taskid": 1}, "delay_ms": 0}
+{"msg": 20003, "details": {"what": "CopilotListLoadTaskFileSuccess", "taskchain": "ParadoxCopilot", "taskid": 1, "details": {"id": "30001", "filename": "/tmp/paradox_1.json"}}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "ParadoxCopilot", "taskid": 1, "details": {"task": "MissionFailedFlag", "exec_times": 1}}, "delay_ms": 0}
+{"msg": 20000, "details": {"class": "ParadoxCopilotTask", "subtask": "ParadoxCopilotTask", "what": "MissionFailed", "taskchain": "ParadoxCopilot", "taskid": 1, "details": {}}, "delay_ms": 0}
+{"msg": 10000, "details": {"taskchain": "ParadoxCopilot", "taskid": 1, "error": "Paradox mission failed"}, "delay_ms": 0}

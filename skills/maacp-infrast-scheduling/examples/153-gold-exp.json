@@ -1,0 +1,114 @@
+{
+  "title": "153 经验赤金双班排班",
+  "description": "适用于 1 贸易站 + 5 制造站 + 3 发电站布局，适合高速积累作战记录与赤金。",
+  "plans": [
+    {
+      "name": "白班",
+      "period": [
+        ["08:00", "19:59"]
+      ],
+      "drones": {
+        "enable": true,
+        "room": "manufacture",
+        "index": 1,
+        "rule": "all",
+        "order": "pre"
+      },
+      "rooms": {
+        "control": [
+          {
+            "operators": ["阿米娅", "凯尔希", "陈", "星熊", "诗怀雅"],
+            "autofill": true
+          }
+        ],
+        "trading": [
+          {
+            "operators": ["但书", "龙舌兰", "巫恋"],
+            "product": "LMD",
+            "sort": true
+          }
+        ],
+        "manufacture": [
+          {
+            "operators": ["红云", "稀音", "帕拉斯"],
+            "product": "Battle Record"
+          },
+          {
+            "operators": ["白面鸮", "赫默", "梅尔"],
+            "product": "Battle Record"
+          },
+          {
+            "operators": ["清流", "森蚺", "温蒂"],
+            "product": "Pure Gold"
+          },
+          {
+            "operators": ["砾", "夜烟", "斑点"],
+            "product": "Pure Gold"
+          },
+          {
+            "operators": ["霜叶", "白雪", "红豆"],
+            "product": "Battle Record",
+            "autofill": true
+          }
+        ],
+        "power": [
+          {"operators": ["澄闪"], "autofill": true},
+          {"operators": ["雷蛇"], "autofill": true},
+          {"operators": ["格雷伊"], "autofill": true}
+        ],
+        "meeting": [{"autofill": true}],
+        "hire": [{"autofill": true}],
+        "dormitory": [
+          {"autofill": true},
+          {"autofill": true},
+          {"autofill": true},
+          {"autofill": true}
+        ]
+      }
+    },
+    {
+      "name": "夜班",
+      "period": [
+        ["20:00", "23:59"],
+        ["00:00", "07:59"]
+      ],
+      "drones": {
+        "enable": true,
+        "room": "trading",
+        "index": 1,
+        "rule": "all",
+        "order": "post"
+      },
+      "rooms": {
+        "control": [{"autofill": true}],
+        "trading": [
+          {
+            "operators": ["能天使", "德克萨斯", "拉普兰德"],
+            "product": "LMD",
+            "autofill": true
+          }
+        ],
+        "manufacture": [
+          {"product": "Battle Record", "autofill": true},
+          {"product": "Battle Record", "autofill": true},
+          {"product": "Pure Gold", "autofill": true},
+          {"product": "Pure Gold", "autofill": true},
+          {"product": "Battle Record", "autofill": true}
+        ],
+        "power": [
+          {"autofill": true},
+          {"autofill": true},
+          {"autofill": true}
+        ],
+        "meeting": [{"autofill": true}],
+        "hire": [{"autofill": true}],
+        "dormitory": [
+          {"autofill": true},
+          {"autofill": true},
+          {"autofill": true},
+          {"autofill": true}
+        ]
+      }
+    }
+  ]
+}

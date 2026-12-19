@@ -1,0 +1,13 @@
+{
+  "task_type": "SSSCopilot",
+  "scenario": "failed",
+  "status": "failed",
+  "params": {
+    "filename": "/tmp/sss.json"
+  },
+  "summary": {
+    "stage_name": "多索雷斯换水口",
+    "loops_done": 0,
+    "result": "fail"
+  }
+}

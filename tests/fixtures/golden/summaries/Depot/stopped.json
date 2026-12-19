@@ -1,0 +1,14 @@
+{
+  "status": "stopped",
+  "Depot": {
+    "depot_ref": null,
+    "item_kinds": 1,
+    "top": [
+      {
+        "item_id": "30012",
+        "name": "固源岩",
+        "count": 120
+      }
+    ]
+  }
+}

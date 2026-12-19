@@ -1,0 +1,15 @@
+{"msg": 10001, "details": {"taskchain": "Roguelike", "taskid": 1}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "Roguelike", "taskid": 1, "details": {"task": "StartExplore", "exec_times": 1}}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "Roguelike", "taskid": 1, "details": {"task": "StageCombatDpsEnter", "exec_times": 1}}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "Roguelike", "taskid": 1, "details": {"task": "MissionCompletedFlag", "exec_times": 1}}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "Roguelike", "taskid": 1, "details": {"task": "StageEncounterEnter", "exec_times": 1}}, "delay_ms": 0}
+{"msg": 20003, "details": {"what": "CollapsalParadigm", "taskchain": "Roguelike", "taskid": 1, "details": {"paradigm": "去量深化"}}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "Roguelike", "taskid": 1, "details": {"task": "StageTraderEnter", "exec_times": 1}}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "Roguelike", "taskid": 1, "details": {"task": "StageTraderInvestConfirm", "exec_times": 1}}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "Roguelike", "taskid": 1, "details": {"task": "StageTraderInvestConfirm", "exec_times": 2}}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "Roguelike", "taskid": 1, "details": {"task": "StageEmergencyDpsEnter", "exec_times": 1}}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "Roguelike", "taskid": 1, "details": {"task": "MissionCompletedFlag", "exec_times": 2}}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "Roguelike", "taskid": 1, "details": {"task": "StageSafeHouseEnter", "exec_times": 1}}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "Roguelike", "taskid": 1, "details": {"task": "StageDreadfulFoeEnter", "exec_times": 1}}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "Roguelike", "taskid": 1, "details": {"task": "MissionCompletedFlag", "exec_times": 3}}, "delay_ms": 0}
+{"msg": 10002, "details": {"taskchain": "Roguelike", "taskid": 1}, "delay_ms": 0}

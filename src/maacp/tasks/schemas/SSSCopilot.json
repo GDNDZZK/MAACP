@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "maa://schema/task/SSSCopilot",
+  "title": "SSSCopilot",
+  "description": "保全派驻自动抄作业任务参数。filename / copilot_ref / copilot_json 三选一，prepare 阶段按 kind=sss 执行纯白名单校验。",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "enable": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "是否启用本任务。"
+    },
+    "filename": {
+      "type": "string",
+      "minLength": 1,
+      "runtime_mutable": false,
+      "description": "本地保全派驻作业 JSON 文件路径（服务端同样读取并执行白名单复核）。"
+    },
+    "copilot_ref": {
+      "type": "string",
+      "minLength": 1,
+      "runtime_mutable": false,
+      "x-maacp": true,
+      "description": "MAACP 扩展：RefStore 中的保全作业引用（cop_...）。"
+    },
+    "copilot_json": {
+      "type": ["object", "string"],
+      "runtime_mutable": false,
+      "x-maacp": true,
+      "description": "MAACP 扩展：内联保全作业 JSON 对象或字符串。"
+    },
+    "loop_times": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1,
+      "runtime_mutable": true,
+      "description": "循环执行次数。"
+    }
+  },
+  "oneOf": [
+    { "required": ["filename"] },
+    { "required": ["copilot_ref"] },
+    { "required": ["copilot_json"] }
+  ]
+}

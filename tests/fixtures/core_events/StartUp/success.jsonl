@@ -1,0 +1,9 @@
+{"msg":10001,"details":{"taskid":1,"taskchain":"StartUp"},"delay_ms":0}
+{"msg":20001,"details":{"taskid":1,"taskchain":"StartUp","subtask":"ProcessTask","class":"ProcessTask","details":{"task":"StartGame_Official","exec_times":1}},"delay_ms":0}
+{"msg":20002,"details":{"taskid":1,"taskchain":"StartUp","subtask":"ProcessTask","class":"ProcessTask","details":{"task":"StartGame_Official","exec_times":1}},"delay_ms":0}
+{"msg":20001,"details":{"taskid":1,"taskchain":"StartUp","subtask":"ProcessTask","class":"ProcessTask","details":{"task":"AccountManagerSwitch","exec_times":1}},"delay_ms":0}
+{"msg":20002,"details":{"taskid":1,"taskchain":"StartUp","subtask":"ProcessTask","class":"ProcessTask","details":{"task":"AccountManagerSwitch","exec_times":1}},"delay_ms":0}
+{"msg":20001,"details":{"taskid":1,"taskchain":"StartUp","subtask":"ProcessTask","class":"ProcessTask","details":{"task":"CloseAnnouncement","exec_times":1}},"delay_ms":0}
+{"msg":20002,"details":{"taskid":1,"taskchain":"StartUp","subtask":"ProcessTask","class":"ProcessTask","details":{"task":"CloseAnnouncement","exec_times":1}},"delay_ms":0}
+{"msg":10002,"details":{"taskid":1,"taskchain":"StartUp"},"delay_ms":0}
+{"msg":3,"details":{"taskid":1,"taskchain":"StartUp"},"delay_ms":0}

@@ -1,0 +1,10 @@
+{"msg":10001,"details":{"taskid":1,"taskchain":"Infrast"},"delay_ms":0}
+{"msg":20003,"details":{"taskid":1,"taskchain":"Infrast","what":"EnterFacility","details":{"facility":"Mfg","index":0}},"delay_ms":0}
+{"msg":20003,"details":{"taskid":1,"taskchain":"Infrast","what":"ProductOfFacility","details":{"facility":"Mfg","index":0,"product":"Pure Gold"}},"delay_ms":0}
+{"msg":20003,"details":{"taskid":1,"taskchain":"Infrast","what":"EnterFacility","details":{"facility":"Trade","index":0}},"delay_ms":0}
+{"msg":20003,"details":{"taskid":1,"taskchain":"Infrast","what":"ProductOfFacility","details":{"facility":"Trade","index":0,"product":"LMD"}},"delay_ms":0}
+{"msg":20003,"details":{"taskid":1,"taskchain":"Infrast","what":"CustomInfrastKeepUnchanged","details":{"facility":"Trade","index":0,"reason":"morale sufficient"}},"delay_ms":0}
+{"msg":20001,"details":{"taskid":1,"taskchain":"Infrast","subtask":"ProcessTask","class":"ProcessTask","details":{"task":"InfrastDormDoubleConfirmButton","exec_times":1}},"delay_ms":0}
+{"msg":20002,"details":{"taskid":1,"taskchain":"Infrast","subtask":"ProcessTask","class":"ProcessTask","details":{"task":"InfrastDormDoubleConfirmButton","exec_times":1}},"delay_ms":0}
+{"msg":10002,"details":{"taskid":1,"taskchain":"Infrast"},"delay_ms":0}
+{"msg":3,"details":{"taskid":1,"taskchain":"Infrast"},"delay_ms":0}

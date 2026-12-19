@@ -1,0 +1,12 @@
+{
+  "task_type": "Custom",
+  "scenario": "stopped",
+  "status": "stopped",
+  "params": {
+    "task_names": ["PixelPaint"]
+  },
+  "summary": {
+    "task_names": ["PixelPaint"],
+    "gacha_requested": false
+  }
+}

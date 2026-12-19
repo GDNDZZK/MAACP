@@ -1,0 +1,14 @@
+{
+  "task_type": "StrongholdProtocol",
+  "scenario": "failed",
+  "status": "failed",
+  "params": {
+    "mode": "score"
+  },
+  "summary": {
+    "mode": "score",
+    "theme": "Regulation",
+    "wins": 0,
+    "attempts": 1
+  }
+}

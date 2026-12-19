@@ -1,0 +1,22 @@
+{
+  "status": "failed",
+  "Recruit": {
+    "slots": [
+      {
+        "index": 0,
+        "tags": [],
+        "level": 0,
+        "combos": [],
+        "selected_tags": [],
+        "special_tags": [],
+        "preserved_tag": null,
+        "refreshed": 0,
+        "confirmed": false,
+        "expedited": false,
+        "skipped_reason": "error:OCR failed to recognize 5 tags"
+      }
+    ],
+    "permits_left": null,
+    "box_ref": null
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "status": "stopped",
+  "Recruit": {
+    "slots": [
+      {
+        "index": 0,
+        "tags": [
+          "近卫干员",
+          "支援机械",
+          "近战位",
+          "防护",
+          "新手"
+        ],
+        "level": 0,
+        "combos": [],
+        "selected_tags": [],
+        "special_tags": [],
+        "preserved_tag": "支援机械",
+        "refreshed": 0,
+        "confirmed": false,
+        "expedited": false,
+        "skipped_reason": "preserved_tag"
+      }
+    ],
+    "permits_left": null,
+    "box_ref": null
+  }
+}

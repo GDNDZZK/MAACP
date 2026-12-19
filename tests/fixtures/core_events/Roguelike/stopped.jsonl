@@ -1,0 +1,6 @@
+{"msg": 10001, "details": {"taskchain": "Roguelike", "taskid": 1}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "Roguelike", "taskid": 1, "details": {"task": "StartExplore", "exec_times": 1}}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "Roguelike", "taskid": 1, "details": {"task": "StageTraderEnter", "exec_times": 1}}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "Roguelike", "taskid": 1, "details": {"task": "StageTraderInvestSystemFull", "exec_times": 1}}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "Roguelike", "taskid": 1, "details": {"task": "ExitThenAbandon", "exec_times": 1}}, "delay_ms": 0}
+{"msg": 10004, "details": {"taskchain": "Roguelike", "taskid": 1}, "delay_ms": 0}

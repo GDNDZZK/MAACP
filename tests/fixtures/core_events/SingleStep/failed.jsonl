@@ -1,0 +1,4 @@
+{"msg": 10001, "details": {"taskchain": "SingleStep", "taskid": 1}, "delay_ms": 0}
+{"msg": 20003, "details": {"what": "StageInfoError", "taskchain": "SingleStep", "taskid": 1, "details": {"name": "unknown_stage"}}, "delay_ms": 0}
+{"msg": 20000, "details": {"class": "SingleStepTask", "subtask": "SingleStepTask", "what": "StageInfoError", "taskchain": "SingleStep", "taskid": 1, "details": {}}, "delay_ms": 0}
+{"msg": 10000, "details": {"taskchain": "SingleStep", "taskid": 1, "error": "StageInfoError"}, "delay_ms": 0}

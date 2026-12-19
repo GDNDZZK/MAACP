@@ -1,0 +1,4 @@
+{"msg":10001,"details":{"taskid":1,"taskchain":"Depot"},"delay_ms":0}
+{"msg":20003,"details":{"taskid":1,"taskchain":"Depot","what":"DepotInfo","details":{"done":false,"data":"{\"arkplanner\": {\"@type\": \"@penguin-statistics/depot\", \"items\": [{\"id\": \"30012\", \"have\": 120, \"name\": \"固源岩\"}]}}"}},"delay_ms":0}
+{"msg":10004,"details":{"taskid":1,"taskchain":"Depot"},"delay_ms":0}
+{"msg":3,"details":{"taskid":1,"taskchain":"Depot"},"delay_ms":0}

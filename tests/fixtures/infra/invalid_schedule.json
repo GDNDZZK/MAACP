@@ -1,0 +1,35 @@
+{
+  "title": "含多类语义错误的排班",
+  "plans": [
+    {
+      "name": "冲突班次A",
+      "period": [["08:00", "16:00"]],
+      "drones": {
+        "enable": true,
+        "room": "trading",
+        "index": 3,
+        "order": "pre"
+      },
+      "rooms": {
+        "trading": [
+          {"operators": ["巫恋", "龙舌兰"]}
+        ],
+        "manufacture": [
+          {"operators": ["巫恋", "红云"]}
+        ],
+        "unknown_room": [
+          {"operators": ["能天使"]}
+        ]
+      }
+    },
+    {
+      "name": "冲突班次B",
+      "period": [["14:00", "22:00"]],
+      "rooms": {
+        "power": [
+          {"operators": ["澄闪"]}
+        ]
+      }
+    }
+  ]
+}

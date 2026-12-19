@@ -1,0 +1,17 @@
+{
+  "status": "failed",
+  "Fight": {
+    "stage": {
+      "code": "1-7",
+      "id": ""
+    },
+    "runs": 1,
+    "medicine_used": 0,
+    "stone_used": 0,
+    "series_seen": [],
+    "drops_total": [],
+    "per_run": [],
+    "annihilation_weekly": null,
+    "stop_reason": "error"
+  }
+}

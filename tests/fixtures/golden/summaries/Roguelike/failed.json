@@ -1,0 +1,29 @@
+{
+  "task_type": "Roguelike",
+  "scenario": "failed",
+  "status": "failed",
+  "params": {
+    "theme": "Sarkaz",
+    "mode": 10001
+  },
+  "summary": {
+    "theme": "Sarkaz",
+    "mode": 10001,
+    "explorations": 1,
+    "battles_won": 0,
+    "battles_lost": 1,
+    "abandoned": 0,
+    "invest_times": 0,
+    "invest_full": false,
+    "nodes": {
+      "trader": 0,
+      "safehouse": 0,
+      "encounter": 0,
+      "combat": 1,
+      "emergency": 0,
+      "dreadful_foe": 0
+    },
+    "collapsal_paradigms": [],
+    "routing_restarts": 1
+  }
+}

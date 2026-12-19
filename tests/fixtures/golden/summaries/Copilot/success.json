@@ -1,0 +1,41 @@
+{
+  "task_type": "Copilot",
+  "scenario": "success",
+  "status": "succeeded",
+  "params": {
+    "filename": "/tmp/copilot_1_7.json",
+    "loop_times": 2
+  },
+  "common_extra": {
+    "metadata": {
+      "copilot_items": [
+        {
+          "copilot_ref": "cop_prts_20304_abcdef12",
+          "prts_id": 20304,
+          "attribution": {
+            "uploader": "dragove",
+            "uploader_id": "1"
+          },
+          "stage_name": "main_01-07"
+        }
+      ]
+    }
+  },
+  "summary": {
+    "items": [
+      {
+        "copilot_ref": "cop_prts_20304_abcdef12",
+        "prts_id": 20304,
+        "attribution": {
+          "uploader": "dragove",
+          "uploader_id": "1"
+        },
+        "stage_name": "main_01-07",
+        "map_size": [11, 7],
+        "result": "win"
+      }
+    ],
+    "loops_done": 2,
+    "formation": {}
+  }
+}

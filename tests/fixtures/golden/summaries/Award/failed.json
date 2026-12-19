@@ -1,0 +1,14 @@
+{
+  "status": "failed",
+  "Award": {
+    "claimed": {
+      "award": true,
+      "mail": false,
+      "recruit": null,
+      "orundum": null,
+      "mining": null,
+      "specialaccess": null,
+      "signinevent": null
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{"msg": 10001, "details": {"taskchain": "OperProgress", "taskid": 1}, "delay_ms": 0}
+{"msg": 20003, "details": {"what": "OperProgressPlanStart", "taskchain": "OperProgress", "taskid": 1, "details": {"name": "银灰"}}, "delay_ms": 0}
+{"msg": 20003, "details": {"what": "OperProgressPlanDone", "taskchain": "OperProgress", "taskid": 1, "details": {"name": "银灰"}}, "delay_ms": 0}
+{"msg": 20003, "details": {"what": "OperProgressPlanStart", "taskchain": "OperProgress", "taskid": 1, "details": {"name": "阿米娅", "role": "Caster"}}, "delay_ms": 0}
+{"msg": 10004, "details": {"taskchain": "OperProgress", "taskid": 1}, "delay_ms": 0}

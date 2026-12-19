@@ -1,0 +1,13 @@
+{"msg":10001,"details":{"taskid":1,"taskchain":"Recruit"},"delay_ms":0}
+{"msg":20003,"details":{"taskid":1,"taskchain":"Recruit","what":"RecruitTagsDetected","details":{"tags":["近卫干员","费用回复","治疗","狙击干员","减速"]}},"delay_ms":0}
+{"msg":20003,"details":{"taskid":1,"taskchain":"Recruit","what":"RecruitTagsRefreshed","details":{"count":1,"refresh_empty":false}},"delay_ms":0}
+{"msg":20003,"details":{"taskid":1,"taskchain":"Recruit","what":"RecruitTagsDetected","details":{"tags":["高级资深干员","狙击干员","远程位","医疗干员","输出"]}},"delay_ms":0}
+{"msg":20003,"details":{"taskid":1,"taskchain":"Recruit","what":"RecruitSpecialTag","details":{"tag":"高级资深干员"}},"delay_ms":0}
+{"msg":20003,"details":{"taskid":1,"taskchain":"Recruit","what":"RecruitResult","details":{"tags":["高级资深干员","狙击干员","远程位","医疗干员","输出"],"level":6,"result":[{"tags":["高级资深干员"],"level":6,"opers":[{"id":"char_172_svrash","name":"银灰","level":6},{"id":"char_179_cgbird","name":"夜莺","level":6},{"id":"char_103_angel","name":"能天使","level":6}]}]}},"delay_ms":0}
+{"msg":20003,"details":{"taskid":1,"taskchain":"Recruit","what":"RecruitTagsSelected","details":{"tags":["高级资深干员"]}},"delay_ms":0}
+{"msg":20001,"details":{"taskid":1,"taskchain":"Recruit","subtask":"ProcessTask","class":"ProcessTask","details":{"task":"RecruitConfirm","exec_times":1}},"delay_ms":0}
+{"msg":20002,"details":{"taskid":1,"taskchain":"Recruit","subtask":"ProcessTask","class":"ProcessTask","details":{"task":"RecruitConfirm","exec_times":1}},"delay_ms":0}
+{"msg":20001,"details":{"taskid":1,"taskchain":"Recruit","subtask":"ProcessTask","class":"ProcessTask","details":{"task":"RecruitNowConfirm","exec_times":1}},"delay_ms":0}
+{"msg":20002,"details":{"taskid":1,"taskchain":"Recruit","subtask":"ProcessTask","class":"ProcessTask","details":{"task":"RecruitNowConfirm","exec_times":1}},"delay_ms":0}
+{"msg":10002,"details":{"taskid":1,"taskchain":"Recruit"},"delay_ms":0}
+{"msg":3,"details":{"taskid":1,"taskchain":"Recruit"},"delay_ms":0}

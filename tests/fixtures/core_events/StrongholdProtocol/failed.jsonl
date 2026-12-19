@@ -1,0 +1,4 @@
+{"msg": 10001, "details": {"taskchain": "StrongholdProtocol", "taskid": 1}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "StrongholdProtocol", "taskid": 1, "details": {"task": "StrongholdProtocolStart", "exec_times": 1}}, "delay_ms": 0}
+{"msg": 20000, "details": {"class": "StrongholdProtocolTask", "subtask": "StrongholdProtocolTask", "what": "ModeNotOpen", "taskchain": "StrongholdProtocol", "taskid": 1, "details": {}}, "delay_ms": 0}
+{"msg": 10000, "details": {"taskchain": "StrongholdProtocol", "taskid": 1, "error": "ModeNotOpen"}, "delay_ms": 0}

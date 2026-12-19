@@ -1,0 +1,12 @@
+{
+  "task_type": "VideoRecognition",
+  "scenario": "success",
+  "status": "succeeded",
+  "params": {
+    "filename": "/tmp/sample.mp4"
+  },
+  "summary": {
+    "copilot_ref": "cop_01JVIDEORECOGNITION000001",
+    "output_file": "/tmp/recognized_1_7.json"
+  }
+}

@@ -1,0 +1,5 @@
+{"msg":10001,"details":{"taskid":1,"taskchain":"Recruit"},"delay_ms":0}
+{"msg":20003,"details":{"taskid":1,"taskchain":"Recruit","what":"RecruitTagsDetected","details":{"tags":["近卫干员","支援机械","近战位","防护","新手"]}},"delay_ms":0}
+{"msg":20003,"details":{"taskid":1,"taskchain":"Recruit","what":"RecruitPreservedTag","details":{"tag":"支援机械"}},"delay_ms":0}
+{"msg":10004,"details":{"taskid":1,"taskchain":"Recruit"},"delay_ms":0}
+{"msg":3,"details":{"taskid":1,"taskchain":"Recruit"},"delay_ms":0}

@@ -1,0 +1,19 @@
+{
+  "task_type": "Copilot",
+  "scenario": "stopped",
+  "status": "stopped",
+  "params": {
+    "filename": "/tmp/copilot_1_7.json"
+  },
+  "summary": {
+    "items": [
+      {
+        "stage_name": "main_01-07",
+        "map_size": [11, 7],
+        "result": "unknown"
+      }
+    ],
+    "loops_done": 0,
+    "formation": {}
+  }
+}

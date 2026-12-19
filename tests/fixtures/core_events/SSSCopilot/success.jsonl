@@ -1,0 +1,5 @@
+{"msg": 10001, "details": {"taskchain": "SSSCopilot", "taskid": 1}, "delay_ms": 0}
+{"msg": 20003, "details": {"what": "StageInfo", "taskchain": "SSSCopilot", "taskid": 1, "details": {"name": "多索雷斯换水口"}}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "SSSCopilot", "taskid": 1, "details": {"task": "MissionCompletedFlag", "exec_times": 1}}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "SSSCopilot", "taskid": 1, "details": {"task": "MissionCompletedFlag", "exec_times": 2}}, "delay_ms": 0}
+{"msg": 10002, "details": {"taskchain": "SSSCopilot", "taskid": 1}, "delay_ms": 0}

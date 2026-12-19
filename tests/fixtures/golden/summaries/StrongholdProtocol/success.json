@@ -1,0 +1,18 @@
+{
+  "task_type": "StrongholdProtocol",
+  "scenario": "success",
+  "status": "succeeded",
+  "params": {
+    "mode": "badge",
+    "theme": "Regulation",
+    "target": 3,
+    "runs": 60,
+    "attempts": 0
+  },
+  "summary": {
+    "mode": "badge",
+    "theme": "Regulation",
+    "wins": 2,
+    "attempts": 2
+  }
+}

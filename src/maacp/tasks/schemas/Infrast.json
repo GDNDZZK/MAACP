@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "maa://schema/task/Infrast",
+  "title": "Infrast",
+  "description": "基建换班：支持默认模式（mode=0）、自定义排班模式（mode=10000，支持 filename / infra_ref / infra_json）和一键轮换模式（mode=20000）。",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["facility"],
+  "properties": {
+    "enable": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "是否启用本任务。"
+    },
+    "mode": {
+      "type": "integer",
+      "enum": [0, 10000, 20000],
+      "default": 0,
+      "runtime_mutable": true,
+      "description": "换班模式：0 默认换班，10000 自定义排班，20000 一键轮换。"
+    },
+    "facility": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "Mfg",
+          "Trade",
+          "Power",
+          "Control",
+          "Reception",
+          "Office",
+          "Recycle",
+          "Dorm",
+          "Processing",
+          "Training",
+          "AssistantChange"
+        ]
+      },
+      "runtime_mutable": false,
+      "description": "要执行的基建设施顺序列表。"
+    },
+    "drones": {
+      "type": "string",
+      "enum": [
+        "_NotUse",
+        "Money",
+        "SyntheticJade",
+        "CombatRecord",
+        "PureGold",
+        "OriginStone",
+        "Chip"
+      ],
+      "default": "_NotUse",
+      "runtime_mutable": true,
+      "description": "无人机用途。"
+    },
+    "threshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.3,
+      "runtime_mutable": true,
+      "description": "工作心情阈值（0.0..1.0）。"
+    },
+    "replenish": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "贸易站源石碎片自动补货。"
+    },
+    "dorm_notstationed_enabled": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否启用宿舍“未进驻”选项。"
+    },
+    "dorm_trust_enabled": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否将宿舍空余位置填入信赖未满干员。"
+    },
+    "fiammetta_targets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "runtime_mutable": true,
+      "description": "菲亚梅塔充能目标干员列表。"
+    },
+    "fiammetta_recovery_enabled": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否启用菲亚梅塔充能恢复。"
+    },
+    "use_pinus_sylvestris": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否启用红松骑士团联排。"
+    },
+    "use_perception_information": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否启用感知信息联动。"
+    },
+    "use_worldly_plight": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否启用人间烟火联动。"
+    },
+    "use_abyssal_hunter": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否启用深海猎人联动。"
+    },
+    "reception_message_board": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "会客室是否自动接收好友线索。"
+    },
+    "reception_clue_exchange": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "会客室是否自动开启线索交流。"
+    },
+    "reception_send_clue": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "会客室是否自动传递多余线索。"
+    },
+    "filename": {
+      "type": "string",
+      "runtime_mutable": false,
+      "description": "自定义排班 JSON 文件路径（mode=10000 时与 infra_ref / infra_json 三选一）。"
+    },
+    "plan_index": {
+      "type": "integer",
+      "minimum": 0,
+      "runtime_mutable": false,
+      "description": "自定义排班方案下标（mode=10000 时必填，从 0 开始）。"
+    },
+    "continue_training": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "训练室是否继续专精。"
+    },
+    "infra_ref": {
+      "type": "string",
+      "x-maacp": true,
+      "runtime_mutable": false,
+      "description": "MAACP 扩展：经 infra_validate 登记的排班引用（infra_...），prepare 阶段校验并落临时文件给 filename。"
+    },
+    "infra_json": {
+      "type": "object",
+      "x-maacp": true,
+      "runtime_mutable": false,
+      "description": "MAACP 扩展：内联自定义排班 JSON 对象，prepare 阶段经 infra_validate 校验并落临时文件给 filename。"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": ["mode"],
+        "properties": {
+          "mode": {
+            "const": 10000
+          }
+        }
+      },
+      "then": {
+        "required": ["plan_index"],
+        "oneOf": [
+          { "required": ["filename"] },
+          { "required": ["infra_ref"] },
+          { "required": ["infra_json"] }
+        ]
+      }
+    }
+  ]
+}

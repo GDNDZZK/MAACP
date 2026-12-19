@@ -1,0 +1,18 @@
+Vendored Schema Files Notice
+============================
+
+The JSON Schema files in this directory are vendored from
+MaaAssistantArknights (MAA):
+
+- Repository: https://github.com/MaaAssistantArknights/MaaAssistantArknights
+- Tag: v6.23.5
+- Commit SHA: c5a3115dd3d4fc7cd4d0c7d6e74974dfa5a8bb7f
+- License: GNU Affero General Public License v3.0 only (AGPL-3.0-only)
+
+Included files:
+1. maa-infra.schema.json  (upstream path: docs/maa-infra.schema.json)
+2. maa_tasks_schema.json  (upstream path: docs/maa_tasks_schema.json)
+
+These files serve as offline fallbacks when per-version schemas downloaded
+during Core installation are unavailable, and as contract baselines for
+schema drift detection.

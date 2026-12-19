@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "maa://schema/task/ParadoxCopilot",
+  "title": "ParadoxCopilot",
+  "description": "悖论模拟自动抄作业任务参数。支持单文件（filename / copilot_ref / copilot_json）或批量列表（list），prepare 阶段按 kind=paradox 执行纯白名单校验与 v2->v3 迁移。",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "enable": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "是否启用本任务。"
+    },
+    "filename": {
+      "type": "string",
+      "minLength": 1,
+      "runtime_mutable": false,
+      "description": "本地悖论模拟作业 JSON 文件路径（服务端同样读取并执行白名单复核）。"
+    },
+    "copilot_ref": {
+      "type": "string",
+      "minLength": 1,
+      "runtime_mutable": false,
+      "x-maacp": true,
+      "description": "MAACP 扩展：RefStore 中的作业引用（cop_...）。"
+    },
+    "copilot_json": {
+      "type": ["object", "string"],
+      "runtime_mutable": false,
+      "x-maacp": true,
+      "description": "MAACP 扩展：内联悖论模拟作业 JSON 对象或字符串。"
+    },
+    "list": {
+      "type": "array",
+      "minItems": 1,
+      "runtime_mutable": false,
+      "description": "批量悖论模拟作业列表，每项为文件路径字符串，或包含 filename/copilot_ref 与可选 id 的对象（id 缺省填 prts 作业 ID）。",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "作业标识（缺省自动填 prts 作业 ID 或 ref 标识，透传到 CopilotListLoadTaskFileSuccess）。"
+              },
+              "filename": {
+                "type": "string",
+                "minLength": 1,
+                "description": "本地悖论模拟作业 JSON 文件路径。"
+              },
+              "copilot_ref": {
+                "type": "string",
+                "minLength": 1,
+                "x-maacp": true,
+                "description": "MAACP 扩展：RefStore 作业引用（cop_...）。"
+              }
+            },
+            "oneOf": [
+              { "required": ["filename"] },
+              { "required": ["copilot_ref"] }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "oneOf": [
+    { "required": ["filename"] },
+    { "required": ["copilot_ref"] },
+    { "required": ["copilot_json"] },
+    { "required": ["list"] }
+  ]
+}

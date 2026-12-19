@@ -1,0 +1,24 @@
+{
+  "status": "succeeded",
+  "Depot": {
+    "depot_ref": "<depot_ref>",
+    "item_kinds": 3,
+    "top": [
+      {
+        "item_id": "30012",
+        "name": "固源岩",
+        "count": 245
+      },
+      {
+        "item_id": "30022",
+        "name": "糖",
+        "count": 88
+      },
+      {
+        "item_id": "30062",
+        "name": "装置",
+        "count": 19
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "task_type": "OperProgress",
+  "scenario": "stopped",
+  "status": "stopped",
+  "params": {
+    "plans": [
+      {"name": "银灰", "elite": 2},
+      {"name": "阿米娅", "role": "Caster", "elite": 2}
+    ]
+  },
+  "summary": {
+    "plans": [
+      {"name": "银灰", "done": true},
+      {"name": "阿米娅", "role": "Caster", "done": false}
+    ]
+  }
+}

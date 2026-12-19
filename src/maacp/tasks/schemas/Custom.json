@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "maa://schema/task/Custom",
+  "title": "Custom",
+  "description": "自定义任务：按 task_names 顺序匹配并执行第一个命中的任务（支持 MiniGame@SecretFront@Begin@Ending[A-E](@事件名)? 等）。【强制约束】除非用户明确要求，否则严禁使用源石碎石（Fight.stone > 0）或执行抽卡操作（GachaOnce / GachaTenTimes）。",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["task_names"],
+  "properties": {
+    "enable": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "是否启用本任务。"
+    },
+    "task_names": {
+      "type": "array",
+      "minItems": 1,
+      "runtime_mutable": true,
+      "description": "待执行的自定义任务名列表（执行第一个匹配，支持 MiniGame@SecretFront@Begin@Ending[A-E](@事件名)?）。【强制约束】除非用户明确要求，否则严禁使用源石碎石（Fight.stone > 0）或执行抽卡操作（GachaOnce / GachaTenTimes）。",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "params": {
+      "type": "object",
+      "runtime_mutable": true,
+      "additionalProperties": true,
+      "description": "自定义任务附加参数（支持 pixel_paint / auto_raise_potential / event_shop 等）。",
+      "properties": {
+        "pixel_paint": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": ["groups"],
+          "description": "像素画活动绘制参数。",
+          "properties": {
+            "groups": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["color", "points"],
+                "additionalProperties": true,
+                "properties": {
+                  "color": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 39,
+                    "description": "调色板颜色编号（0..39）。"
+                  },
+                  "points": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "prefixItems": [
+                        { "type": "integer" },
+                        { "type": "integer" }
+                      ],
+                      "items": false
+                    },
+                    "description": "像素坐标列表 [[x, y], ...]。"
+                  }
+                }
+              }
+            },
+            "swipe": {
+              "type": "boolean",
+              "default": true,
+              "description": "是否使用连续滑动绘制。"
+            },
+            "grid_delay": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "description": "每格绘制延时（毫秒）。"
+            }
+          }
+        },
+        "auto_raise_potential": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "自动提升干员潜能参数。",
+          "properties": {
+            "use_normal_token": {
+              "type": "boolean",
+              "default": false,
+              "description": "是否允许使用通用信物。"
+            }
+          }
+        },
+        "event_shop": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "活动商店自动兑换参数。",
+          "properties": {
+            "blacklist": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "不兑换的商品名称黑名单。"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "maa://schema/task/SingleStep",
+  "title": "SingleStep",
+  "description": "单步作战任务参数：支持选择关卡（stage）、开始战斗（start）与运行中推送单个作战动作（action，经纯白名单校验）。",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["subtype"],
+  "properties": {
+    "enable": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "是否启用本任务。"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["copilot"],
+      "default": "copilot",
+      "runtime_mutable": true,
+      "description": "单步任务类型，固定为 copilot。"
+    },
+    "subtype": {
+      "type": "string",
+      "enum": ["stage", "start", "action"],
+      "runtime_mutable": true,
+      "description": "单步子类型：stage（选关）、start（开始）、action（单步动作，可经 run_update_params 连续推送）。"
+    },
+    "details": {
+      "type": "object",
+      "runtime_mutable": true,
+      "additionalProperties": true,
+      "description": "子类型对应详情：stage 需要 {stage_name}；action 需要单个符合 §7.2 白名单的作战动作对象。"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "subtype": { "const": "stage" } },
+        "required": ["subtype"]
+      },
+      "then": {
+        "required": ["details"],
+        "properties": {
+          "details": {
+            "type": "object",
+            "required": ["stage_name"],
+            "properties": {
+              "stage_name": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "subtype": { "const": "action" } },
+        "required": ["subtype"]
+      },
+      "then": {
+        "required": ["details"],
+        "properties": {
+          "details": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  ]
+}

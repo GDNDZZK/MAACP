@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "maa://schema/task/OperProgress",
+  "title": "OperProgress",
+  "description": "干员养成任务参数。注意：执行本任务会消耗龙门币与养成材料，且运行中所有参数不可修改（Core 拒绝 set_params）；当干员名对应多个职业时必须提供 role。",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["plans"],
+  "properties": {
+    "enable": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": false,
+      "description": "是否启用本任务（运行中不可变）。"
+    },
+    "plans": {
+      "type": "array",
+      "minItems": 1,
+      "runtime_mutable": false,
+      "description": "干员养成计划列表（运行中不可变；元素不得含计划白名单之外的键；干员名对应多个职业时必须提供 role）。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "干员名称（必填，非空）。"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "Caster",
+              "Medic",
+              "Pioneer",
+              "Sniper",
+              "Special",
+              "Support",
+              "Tank",
+              "Warrior"
+            ],
+            "description": "干员职业（当 name 对应多个职业如阿米娅时必填）。"
+          },
+          "elite": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2,
+            "description": "目标精英化阶段（1..2）。"
+          },
+          "skill_level": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 7,
+            "description": "目标通用技能等级（2..7）。"
+          },
+          "skill_mastery": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "prefixItems": [
+              { "type": "integer", "minimum": 0, "maximum": 3 },
+              { "type": "integer", "minimum": 0, "maximum": 3 },
+              { "type": "integer", "minimum": 0, "maximum": 3 }
+            ],
+            "items": false,
+            "description": "三个技能的目标专精等级 [s1, s2, s3]，每项范围 0..3。"
+          }
+        }
+      }
+    }
+  }
+}

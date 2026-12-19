@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "maa://schema/task/Fight",
+  "title": "Fight",
+  "description": "理智作战：自动导航至目标关卡并重复刷取，支持理智药、连战次数、掉落目标与剿灭。\n【强制约束】除非用户明确要求，否则严禁使用源石碎石（Fight.stone > 0）或执行抽卡操作（GachaOnce / GachaTenTimes）。",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "enable": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "是否启用本任务。"
+    },
+    "stage": {
+      "type": "string",
+      "default": "",
+      "runtime_mutable": false,
+      "description": "关卡名。留空为当前/上次关卡；支持主线 -NORMAL/-HARD、CE-6/LS-6/CA-5/AP-5/SK-5、PR-X-n、Annihilation 及 Chernobog@Annihilation 等、OF-1/OF-F3、当期 SS 后三关、SSReopen-<前缀>。"
+    },
+    "medicine": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "runtime_mutable": true,
+      "description": "最大使用理智药数量。"
+    },
+    "medicine_expire_days": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "runtime_mutable": true,
+      "description": "优先使用距过期天数不超过该值的理智药（0 表示不限）。"
+    },
+    "expiring_medicine": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "deprecated": true,
+      "runtime_mutable": true,
+      "description": "已弃用：48 小时内过期理智药数量上限，请改用 medicine_expire_days。"
+    },
+    "stone": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "runtime_mutable": true,
+      "description": "最大碎石数量。【强制约束】除非用户明确要求，否则严禁使用源石碎石（Fight.stone > 0）或执行抽卡操作（GachaOnce / GachaTenTimes）。"
+    },
+    "times": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 2147483647,
+      "runtime_mutable": true,
+      "description": "最大作战次数。"
+    },
+    "series": {
+      "type": "integer",
+      "minimum": -1,
+      "maximum": 10,
+      "default": 1,
+      "runtime_mutable": true,
+      "description": "连战次数（-1..10，外服资源 -1..6；0 表示不更改当前连战设置）。"
+    },
+    "drops": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "runtime_mutable": true,
+      "description": "指定掉落目标，格式为 {item_id: 目标数量}。"
+    },
+    "report_to_penguin": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否汇报企鹅物流（MAACP 不处理 ReportRequest，设为 true 将产生 REPORT_NOT_SUPPORTED 告警并强制设为 false）。"
+    },
+    "penguin_id": {
+      "type": "string",
+      "runtime_mutable": true,
+      "description": "企鹅物流汇报 ID。"
+    },
+    "report_to_yituliu": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否汇报一图流（MAACP 不处理 ReportRequest，设为 true 将产生 REPORT_NOT_SUPPORTED 告警并强制设为 false）。"
+    },
+    "yituliu_id": {
+      "type": "string",
+      "runtime_mutable": true,
+      "description": "一图流汇报 ID。"
+    },
+    "server": {
+      "type": "string",
+      "enum": ["CN", "US", "JP", "KR"],
+      "default": "CN",
+      "runtime_mutable": true,
+      "description": "服务器区域。"
+    },
+    "client_type": {
+      "type": "string",
+      "enum": ["Official", "Bilibili", "txwy", "YoStarEN", "YoStarJP", "YoStarKR"],
+      "runtime_mutable": true,
+      "description": "客户端渠道类型。"
+    },
+    "DrGrandet": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "节省理智碎石模式（仅在当前理智不足时碎石）。"
+    }
+  }
+}

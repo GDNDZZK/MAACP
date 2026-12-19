@@ -1,0 +1,5 @@
+{"msg":10001,"details":{"taskid":1,"taskchain":"Fight"},"delay_ms":0}
+{"msg":20001,"details":{"taskid":1,"taskchain":"Fight","subtask":"ProcessTask","class":"ProcessTask","details":{"task":"StartButton2","exec_times":1}},"delay_ms":0}
+{"msg":20000,"details":{"taskid":1,"taskchain":"Fight","subtask":"FightTask","class":"FightTask","details":{"why":"Stage navigation failed"}},"delay_ms":0}
+{"msg":10000,"details":{"taskid":1,"taskchain":"Fight","error":"StageNotFound"},"delay_ms":0}
+{"msg":3,"details":{"taskid":1,"taskchain":"Fight"},"delay_ms":0}

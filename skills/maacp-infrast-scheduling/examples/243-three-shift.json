@@ -1,0 +1,198 @@
+{
+  "title": "标准 243 三班轮换排班（龙门币+作战记录）",
+  "description": "适用于 2 贸易站 + 4 制造站 + 3 发电站布局，按 08:00 / 16:00 / 00:00 三班轮换，宿舍与会客室自动补齐。",
+  "plans": [
+    {
+      "name": "早班",
+      "description": "主力高效率组合上班，无人机加速 1 号贸易站",
+      "period": [
+        ["08:00", "15:59"]
+      ],
+      "drones": {
+        "enable": true,
+        "room": "trading",
+        "index": 1,
+        "rule": "all",
+        "order": "pre"
+      },
+      "rooms": {
+        "control": [
+          {
+            "operators": ["阿米娅", "凯尔希", "陈", "星熊", "诗怀雅"],
+            "autofill": true
+          }
+        ],
+        "trading": [
+          {
+            "operators": ["但书", "龙舌兰", "巫恋"],
+            "product": "LMD",
+            "sort": true
+          },
+          {
+            "operators": ["能天使", "德克萨斯", "拉普兰德"],
+            "product": "LMD"
+          }
+        ],
+        "manufacture": [
+          {
+            "operators": ["红云", "稀音", "帕拉斯"],
+            "product": "Battle Record"
+          },
+          {
+            "operators": ["清流", "森蚺", "温蒂"],
+            "product": "Pure Gold"
+          },
+          {
+            "operators": ["砾", "夜烟", "斑点"],
+            "product": "Pure Gold"
+          },
+          {
+            "operators": ["白面鸮", "赫默", "梅尔"],
+            "product": "Battle Record"
+          }
+        ],
+        "power": [
+          {
+            "operators": ["澄闪"],
+            "candidates": ["雷蛇", "格雷伊"]
+          },
+          {
+            "operators": ["雷蛇"],
+            "candidates": ["承曦格雷伊", "格雷伊"]
+          },
+          {
+            "operators": ["格雷伊"],
+            "candidates": ["炎狱炎熔", "伊芙利特"]
+          }
+        ],
+        "meeting": [
+          {
+            "autofill": true
+          }
+        ],
+        "hire": [
+          {
+            "operators": ["艾雅法拉"],
+            "candidates": ["伊芙利特", "琴柳"],
+            "autofill": true
+          }
+        ],
+        "dormitory": [
+          {"autofill": true},
+          {"autofill": true},
+          {"autofill": true},
+          {"autofill": true}
+        ]
+      }
+    },
+    {
+      "name": "晚班",
+      "description": "二队轮换接班，让早班主力进宿舍恢复心情",
+      "period": [
+        ["16:00", "23:59"]
+      ],
+      "drones": {
+        "enable": true,
+        "room": "manufacture",
+        "index": 1,
+        "rule": "all",
+        "order": "post"
+      },
+      "rooms": {
+        "control": [
+          {
+            "operators": ["令", "夕", "玛恩纳", "鸿雪", "艾丽妮"],
+            "autofill": true
+          }
+        ],
+        "trading": [
+          {
+            "operators": ["柏喙", "卡夫卡", "黑"],
+            "product": "LMD",
+            "autofill": true
+          },
+          {
+            "operators": ["银灰", "崖心", "初雪"],
+            "product": "LMD",
+            "autofill": true
+          }
+        ],
+        "manufacture": [
+          {
+            "operators": ["霜叶", "白雪", "红豆"],
+            "product": "Battle Record",
+            "autofill": true
+          },
+          {
+            "operators": ["泡普卡", "史都华德", "香草"],
+            "product": "Pure Gold",
+            "autofill": true
+          },
+          {
+            "operators": ["洁西卡", "克洛丝", "芬"],
+            "product": "Pure Gold",
+            "autofill": true
+          },
+          {
+            "operators": ["桃金娘", "极境", "伊内丝"],
+            "product": "Battle Record",
+            "autofill": true
+          }
+        ],
+        "power": [
+          {"autofill": true},
+          {"autofill": true},
+          {"autofill": true}
+        ],
+        "meeting": [
+          {"autofill": true}
+        ],
+        "hire": [
+          {"autofill": true}
+        ],
+        "dormitory": [
+          {"autofill": true},
+          {"autofill": true},
+          {"autofill": true},
+          {"autofill": true}
+        ]
+      }
+    },
+    {
+      "name": "夜班",
+      "description": "夜间过渡班次，自动补齐空位",
+      "period": [
+        ["00:00", "07:59"]
+      ],
+      "drones": {
+        "enable": false
+      },
+      "rooms": {
+        "control": [{"autofill": true}],
+        "trading": [
+          {"product": "LMD", "autofill": true},
+          {"product": "LMD", "autofill": true}
+        ],
+        "manufacture": [
+          {"product": "Battle Record", "autofill": true},
+          {"product": "Pure Gold", "autofill": true},
+          {"product": "Pure Gold", "autofill": true},
+          {"product": "Battle Record", "autofill": true}
+        ],
+        "power": [
+          {"autofill": true},
+          {"autofill": true},
+          {"autofill": true}
+        ],
+        "meeting": [{"autofill": true}],
+        "hire": [{"autofill": true}],
+        "dormitory": [
+          {"autofill": true},
+          {"autofill": true},
+          {"autofill": true},
+          {"autofill": true}
+        ]
+      }
+    }
+  ]
+}

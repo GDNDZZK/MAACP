@@ -1,0 +1,386 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "maa://schema/task/Roguelike",
+  "title": "Roguelike",
+  "description": "集成战略（肉鸽）任务参数，支持 Phantom / Mizuki / Sami / Sarkaz / JieGarden / BlackFlow 六大主题。",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "enable": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "是否启用本任务。"
+    },
+    "theme": {
+      "type": "string",
+      "enum": ["Phantom", "Mizuki", "Sami", "Sarkaz", "JieGarden", "BlackFlow"],
+      "default": "Phantom",
+      "runtime_mutable": true,
+      "description": "集成战略主题：Phantom（傀影）、Mizuki（水月）、Sami（探索者的银凇止境）、Sarkaz（萨卡兹的无终奇语）、JieGarden（界园）、BlackFlow（黑流）。"
+    },
+    "mode": {
+      "type": "integer",
+      "enum": [0, 1, 4, 5, 6, 7, 10001, 20001, 30001, 30003],
+      "default": 0,
+      "runtime_mutable": true,
+      "description": "运行模式（Core 拒绝 2、3，Schema 直接禁止）：0=刷分、1=刷源石锭、4=凹开局、5=萨米密文板、6=月度小队、7=深入调查、10001=萨卡兹专项、20001=界园寻觅游玩时间、30001=黑流专项、30003=黑流凹开局。"
+    },
+    "squad": {
+      "type": "string",
+      "default": "指挥分队",
+      "runtime_mutable": true,
+      "description": "开局分队名称。"
+    },
+    "roles": {
+      "type": "string",
+      "default": "取长补短",
+      "runtime_mutable": true,
+      "description": "开局职业组名称。"
+    },
+    "core_char": {
+      "type": "string",
+      "runtime_mutable": true,
+      "description": "开局核心干员名。"
+    },
+    "core_char_list": {
+      "type": "array",
+      "runtime_mutable": true,
+      "description": "开局核心干员候选列表。",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "additionalProperties": true,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "干员名。"
+          },
+          "use_support": {
+            "type": "boolean",
+            "default": false,
+            "description": "是否使用助战。"
+          }
+        }
+      }
+    },
+    "use_support": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "开局核心干员是否使用助战。"
+    },
+    "use_nonfriend_support": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否允许使用非好友助战。"
+    },
+    "starts_count": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 2147483647,
+      "runtime_mutable": true,
+      "description": "最大探索开局次数。"
+    },
+    "difficulty": {
+      "type": "integer",
+      "minimum": -1,
+      "default": -1,
+      "runtime_mutable": true,
+      "description": "难度等级（-1 表示沿用当前设置）。"
+    },
+    "stop_at_final_boss": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "到达最终 Boss 节点时停止。"
+    },
+    "stop_at_max_level": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "达到满级时停止。"
+    },
+    "investment_enabled": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "是否启用投资系统。"
+    },
+    "investments_count": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 2147483647,
+      "runtime_mutable": true,
+      "description": "最大投资次数。"
+    },
+    "stop_when_investment_full": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "投资系统已满时停止。"
+    },
+    "investment_with_more_score": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "投资后继续探索以获取更多分数。"
+    },
+    "start_with_elite_two": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否启用凹直升精二开局。"
+    },
+    "only_start_with_elite_two": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "仅接受直升精二开局，否则重开。"
+    },
+    "refresh_trader_with_dice": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否使用骰子刷新商店。"
+    },
+    "first_floor_foldartal": {
+      "type": "string",
+      "runtime_mutable": true,
+      "description": "萨米主题第一层希望获取的密文板。"
+    },
+    "start_foldartal_list": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "runtime_mutable": true,
+      "description": "开局希望获取的密文板列表。"
+    },
+    "collectible_mode_start_list": {
+      "type": "object",
+      "runtime_mutable": true,
+      "additionalProperties": true,
+      "description": "凹开局奖励过滤选项。",
+      "properties": {
+        "hot_water": { "type": "boolean" },
+        "shield": { "type": "boolean" },
+        "ingot": { "type": "boolean" },
+        "hope": { "type": "boolean" },
+        "random": { "type": "boolean" },
+        "key": { "type": "boolean" },
+        "dice": { "type": "boolean" },
+        "ideas": { "type": "boolean" },
+        "ticket": { "type": "boolean" }
+      }
+    },
+    "use_foldartal": {
+      "type": "boolean",
+      "runtime_mutable": true,
+      "description": "是否使用密文板。"
+    },
+    "check_collapsal_paradigms": {
+      "type": "boolean",
+      "runtime_mutable": true,
+      "description": "是否检测坍缩范式。"
+    },
+    "double_check_collapsal_paradigms": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "是否二次确认坍缩范式。"
+    },
+    "expected_collapsal_paradigms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "runtime_mutable": true,
+      "description": "期望触发的坍缩范式列表。"
+    },
+    "monthly_squad_auto_iterate": {
+      "type": "boolean",
+      "runtime_mutable": true,
+      "description": "月度小队是否自动迭代。"
+    },
+    "monthly_squad_check_comms": {
+      "type": "boolean",
+      "runtime_mutable": true,
+      "description": "月度小队是否检查通讯录。"
+    },
+    "deep_exploration_auto_iterate": {
+      "type": "boolean",
+      "runtime_mutable": true,
+      "description": "深入调查是否自动迭代。"
+    },
+    "collectible_mode_shopping": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "凹开局模式是否进商店购物。"
+    },
+    "collectible_mode_squad": {
+      "type": "string",
+      "runtime_mutable": true,
+      "description": "凹开局模式分队名称。"
+    },
+    "start_with_seed": {
+      "type": "string",
+      "runtime_mutable": true,
+      "description": "指定种子开局。"
+    },
+    "blackflow_strategy": {
+      "type": "string",
+      "enum": [
+        "baby_animal",
+        "investment",
+        "burn_with_investment",
+        "burn",
+        "ending1",
+        "ending2",
+        "ending3"
+      ],
+      "runtime_mutable": true,
+      "description": "黑流主题策略。"
+    },
+    "blackflow_cultivation_target": {
+      "type": "string",
+      "default": "swaddled_cat",
+      "runtime_mutable": true,
+      "description": "黑流主题养成目标。"
+    },
+    "blackflow_start_animals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 2,
+      "runtime_mutable": true,
+      "description": "黑流凹开局起始生物列表（最多 2 项）。"
+    },
+    "blackflow_start_rewards": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4095,
+      "runtime_mutable": true,
+      "description": "黑流凹开局奖励位掩码（0..4095）。"
+    },
+    "collectible_mode_roles": {
+      "type": "string",
+      "runtime_mutable": true,
+      "description": "凹开局模式职业组名称。"
+    },
+    "collectible_mode_core_char_list": {
+      "type": "array",
+      "runtime_mutable": true,
+      "description": "凹开局模式核心干员候选列表。",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "additionalProperties": true,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "干员名。"
+          },
+          "use_support": {
+            "type": "boolean",
+            "default": false,
+            "description": "是否使用助战。"
+          }
+        }
+      }
+    },
+    "blackflow_start_utopia": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "黑流是否启用乌托邦开局；为 true 时必须提供非空 blackflow_start_reward_priority。"
+    },
+    "blackflow_start_reward_priority": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "runtime_mutable": true,
+      "description": "黑流乌托邦开局奖励优先级列表。"
+    },
+    "find_playTime_target": {
+      "type": "integer",
+      "enum": [1, 2, 3],
+      "runtime_mutable": true,
+      "description": "界园 mode=20001 的目标游玩时间档位（1|2|3）。"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "mode": { "const": 20001 } },
+        "required": ["mode"]
+      },
+      "then": {
+        "properties": { "theme": { "const": "JieGarden" } },
+        "required": ["theme", "find_playTime_target"]
+      }
+    },
+    {
+      "if": {
+        "properties": { "mode": { "const": 30003 } },
+        "required": ["mode"]
+      },
+      "then": {
+        "properties": { "theme": { "const": "BlackFlow" } },
+        "required": ["theme", "blackflow_start_animals", "blackflow_start_rewards"]
+      }
+    },
+    {
+      "if": {
+        "properties": { "blackflow_start_utopia": { "const": true } },
+        "required": ["blackflow_start_utopia"]
+      },
+      "then": {
+        "required": ["blackflow_start_reward_priority"],
+        "properties": {
+          "blackflow_start_reward_priority": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "mode": { "const": 5 } },
+        "required": ["mode"]
+      },
+      "then": {
+        "properties": { "theme": { "const": "Sami" } },
+        "required": ["theme"]
+      }
+    },
+    {
+      "if": {
+        "properties": { "mode": { "const": 10001 } },
+        "required": ["mode"]
+      },
+      "then": {
+        "properties": { "theme": { "const": "Sarkaz" } },
+        "required": ["theme"]
+      }
+    },
+    {
+      "if": {
+        "properties": { "mode": { "const": 30001 } },
+        "required": ["mode"]
+      },
+      "then": {
+        "properties": { "theme": { "const": "BlackFlow" } },
+        "required": ["theme"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "status": "succeeded",
+  "Recruit": {
+    "slots": [
+      {
+        "index": 0,
+        "tags": [
+          "高级资深干员",
+          "狙击干员",
+          "远程位",
+          "医疗干员",
+          "输出"
+        ],
+        "level": 6,
+        "combos": [
+          {
+            "tags": [
+              "高级资深干员"
+            ],
+            "level": 6,
+            "opers": [
+              {
+                "id": "char_172_svrash",
+                "name": "银灰",
+                "level": 6,
+                "box": {
+                  "owned": true,
+                  "potential": 6,
+                  "elite": 2,
+                  "mark": "MAX"
+                }
+              },
+              {
+                "id": "char_179_cgbird",
+                "name": "夜莺",
+                "level": 6,
+                "box": {
+                  "owned": false,
+                  "potential": 0,
+                  "elite": 0,
+                  "mark": "NEW"
+                }
+              },
+              {
+                "id": "char_103_angel",
+                "name": "能天使",
+                "level": 6,
+                "box": {
+                  "owned": true,
+                  "potential": 3,
+                  "elite": 2,
+                  "mark": null
+                }
+              }
+            ]
+          }
+        ],
+        "selected_tags": [
+          "高级资深干员"
+        ],
+        "special_tags": [
+          "高级资深干员"
+        ],
+        "preserved_tag": null,
+        "refreshed": 1,
+        "confirmed": true,
+        "expedited": true,
+        "skipped_reason": null
+      }
+    ],
+    "permits_left": null,
+    "box_ref": "<box_ref>"
+  }
+}

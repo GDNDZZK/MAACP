@@ -1,0 +1,35 @@
+{
+  "task_type": "Roguelike",
+  "scenario": "blackflow_success",
+  "status": "succeeded",
+  "params": {
+    "theme": "BlackFlow",
+    "mode": 30003,
+    "blackflow_start_animals": ["swaddled_cat"],
+    "blackflow_start_rewards": 15
+  },
+  "summary": {
+    "theme": "BlackFlow",
+    "mode": 30003,
+    "explorations": 1,
+    "battles_won": 0,
+    "battles_lost": 0,
+    "abandoned": 0,
+    "invest_times": 0,
+    "invest_full": false,
+    "nodes": {
+      "trader": 0,
+      "safehouse": 0,
+      "encounter": 0,
+      "combat": 0,
+      "emergency": 0,
+      "dreadful_foe": 0
+    },
+    "collapsal_paradigms": [],
+    "routing_restarts": 0,
+    "blackflow": {
+      "status": "matched",
+      "rewards": ["ingot", "hope"]
+    }
+  }
+}

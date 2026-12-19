@@ -1,0 +1,15 @@
+{
+  "task_type": "Reclamation",
+  "scenario": "failed",
+  "status": "failed",
+  "params": {
+    "theme": "RelaunchAnchor",
+    "mode": 16
+  },
+  "summary": {
+    "theme": "RelaunchAnchor",
+    "mode": 16,
+    "loops": 1,
+    "crafted": 0
+  }
+}

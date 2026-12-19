@@ -1,0 +1,13 @@
+{
+  "status_code": 200,
+  "data": [
+    {
+      "id": "3352",
+      "user_name": "真Dr用MAA\u200b\u202e",
+      "activated": true,
+      "following_count": 0,
+      "fans_count": 2,
+      "special_follow": false
+    }
+  ]
+}

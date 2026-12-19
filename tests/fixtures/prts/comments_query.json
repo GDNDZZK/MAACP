@@ -1,0 +1,46 @@
+{
+  "status_code": 200,
+  "data": {
+    "has_next": true,
+    "page": 4,
+    "total": 8,
+    "data": [
+      {
+        "comment_id": 7914,
+        "uploader": "dragove",
+        "uploader_id": "1",
+        "message": "稳过\u200b，注意\u202e开技能时机",
+        "upload_time": "2024-05-23T00:40:18",
+        "like": 12,
+        "dislike": 0,
+        "topping": true,
+        "sub_comments_infos": [
+          {
+            "comment_id": 10014,
+            "uploader": "helper_user",
+            "uploader_id": "22",
+            "message": "感谢作业！",
+            "upload_time": "2025-01-19T14:18:38",
+            "like": 3,
+            "dislike": 0,
+            "from_comment_id": 7914,
+            "main_comment_id": 7914,
+            "deleted": false
+          },
+          {
+            "comment_id": 10015,
+            "uploader": "deleted_user",
+            "uploader_id": "23",
+            "message": "should be filtered out",
+            "upload_time": "2025-01-20T14:18:38",
+            "like": 0,
+            "dislike": 0,
+            "from_comment_id": 7914,
+            "main_comment_id": 7914,
+            "deleted": true
+          }
+        ]
+      }
+    ]
+  }
+}

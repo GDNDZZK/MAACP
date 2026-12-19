@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "maa://schema/task/Award",
+  "title": "Award",
+  "description": "领取奖励：领取日常/周常任务奖励、邮件、限定池每日免费单抽、幸运墙合成玉、限时开采、特别登录与签到活动奖励。",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "enable": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "是否启用本任务。"
+    },
+    "award": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "是否领取日常/周常任务奖励。"
+    },
+    "mail": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否领取所有邮件奖励。"
+    },
+    "recruit": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否领取限定池每日免费单抽（免费单抽不消耗合成玉或寻访凭证，不属于抽卡强制约束范围）。"
+    },
+    "orundum": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否领取幸运墙合成玉奖励。"
+    },
+    "mining": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否领取限时开采许可奖励。"
+    },
+    "specialaccess": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否领取特别登录奖励。"
+    },
+    "signinevent": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否领取签到活动奖励。"
+    }
+  }
+}

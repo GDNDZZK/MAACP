@@ -1,0 +1,90 @@
+{
+  "name": "daily-activity-event",
+  "description": "SideStory 活动期日常编排示例（优先清理临期 3 天内理智药、零碎石，刷当期活动后三关）",
+  "notes": [
+    "执行第 6 步 Fight 前，请先调用 stage_catalog(client_type='Official', open_today=true, include_activity=true)，用返回的 fight_stage_value 替换 stage 字段。",
+    "Fight.stone 严格保持为 0，除非用户明确要求碎石。"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "type": "StartUp",
+      "params": {
+        "client_type": "Official",
+        "start_game_enabled": true
+      }
+    },
+    {
+      "step": 2,
+      "type": "Award",
+      "params": {
+        "award": true,
+        "mail": true,
+        "recruit": true,
+        "orundum": true,
+        "mining": true,
+        "specialaccess": true,
+        "signinevent": true
+      }
+    },
+    {
+      "step": 3,
+      "type": "Recruit",
+      "params": {
+        "refresh": true,
+        "select": [4],
+        "confirm": [3, 4],
+        "times": 4,
+        "set_time": true,
+        "expedite": false,
+        "box_ref": "latest"
+      }
+    },
+    {
+      "step": 4,
+      "type": "Infrast",
+      "params": {
+        "mode": 0,
+        "facility": ["Mfg", "Trade", "Power", "Control", "Reception", "Office", "Dorm"],
+        "drones": "CombatRecord",
+        "threshold": 0.3,
+        "replenish": true,
+        "dorm_notstationed_enabled": true,
+        "dorm_trust_enabled": true
+      }
+    },
+    {
+      "step": 5,
+      "type": "Mall",
+      "params": {
+        "visit_friends": true,
+        "shopping": true,
+        "buy_first": ["招聘许可", "加急许可", "龙门币"],
+        "blacklist": ["碳", "碳素", "家具"],
+        "force_shopping_if_credit_full": true,
+        "only_buy_discount": false,
+        "reserve_max_credit": false,
+        "credit_fight": false
+      }
+    },
+    {
+      "step": 6,
+      "type": "Fight",
+      "params": {
+        "stage": "",
+        "medicine": 0,
+        "medicine_expire_days": 3,
+        "stone": 0,
+        "series": 6,
+        "client_type": "Official"
+      }
+    },
+    {
+      "step": 7,
+      "type": "Award",
+      "params": {
+        "award": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "task_type": "SingleStep",
+  "scenario": "failed",
+  "status": "failed",
+  "params": {
+    "type": "copilot",
+    "subtype": "stage",
+    "details": {"stage_name": "unknown_stage"}
+  },
+  "summary": {
+    "subtype": "stage",
+    "actions_pushed": 0
+  }
+}

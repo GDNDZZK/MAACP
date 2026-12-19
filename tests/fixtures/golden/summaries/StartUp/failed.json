@@ -1,0 +1,9 @@
+{
+  "status": "failed",
+  "StartUp": {
+    "client_type": "Official",
+    "game_started": true,
+    "account_switched": false,
+    "reached_home": false
+  }
+}

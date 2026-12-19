@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "maa://schema/task/Copilot",
+  "title": "Copilot",
+  "description": "自动抄作业任务参数。filename / copilot_ref / copilot_json / copilot_list 四选一，所有作业均在 prepare 阶段执行纯白名单校验与 v2->v3 迁移。",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "enable": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "是否启用本任务。"
+    },
+    "filename": {
+      "type": "string",
+      "minLength": 1,
+      "runtime_mutable": false,
+      "description": "本地作业 JSON 文件路径（服务端同样读取并执行白名单复核）。"
+    },
+    "copilot_ref": {
+      "type": "string",
+      "minLength": 1,
+      "runtime_mutable": false,
+      "x-maacp": true,
+      "description": "MAACP 扩展：RefStore 中的作业引用（cop_...），prepare 时校验并写入临时文件传给 Core。"
+    },
+    "copilot_json": {
+      "type": ["object", "string"],
+      "runtime_mutable": false,
+      "x-maacp": true,
+      "description": "MAACP 扩展：内联作业 JSON 对象或字符串，prepare 时校验并写入临时文件传给 Core。"
+    },
+    "copilot_list": {
+      "type": "array",
+      "minItems": 1,
+      "runtime_mutable": false,
+      "description": "批量作业列表，每项提供 filename 或 MAACP 扩展 copilot_ref。",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "filename": {
+            "type": "string",
+            "minLength": 1,
+            "description": "本地作业 JSON 文件路径。"
+          },
+          "copilot_ref": {
+            "type": "string",
+            "minLength": 1,
+            "x-maacp": true,
+            "description": "MAACP 扩展：RefStore 作业引用（cop_...）。"
+          },
+          "nav_name_override": {
+            "type": "string",
+            "description": "覆盖关卡导航名称。"
+          },
+          "is_raid": {
+            "type": "boolean",
+            "default": false,
+            "description": "是否为突袭模式。"
+          }
+        },
+        "oneOf": [
+          { "required": ["filename"] },
+          { "required": ["copilot_ref"] }
+        ]
+      }
+    },
+    "loop_times": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1,
+      "runtime_mutable": false,
+      "description": "循环执行次数（默认 1）。"
+    },
+    "use_sanity_potion": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "理智不足时是否使用理智药。"
+    },
+    "formation": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否启用自动编队。"
+    },
+    "formation_index": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4,
+      "default": 0,
+      "runtime_mutable": true,
+      "description": "编队编号（0..4，0 表示不切换）。"
+    },
+    "user_additional": {
+      "type": "array",
+      "default": [],
+      "runtime_mutable": true,
+      "description": "额外追加的干员列表。",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "additionalProperties": true,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "干员名。"
+          },
+          "skill": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3,
+            "default": 0,
+            "description": "技能编号（0..3）。"
+          }
+        }
+      }
+    },
+    "add_trust": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "空位是否自动填充信赖干员。"
+    },
+    "ignore_requirements": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否忽略作业干员练度要求。"
+    },
+    "support_unit_usage": {
+      "type": "integer",
+      "enum": [0, 1, 2, 3],
+      "default": 0,
+      "runtime_mutable": true,
+      "description": "助战使用策略：0=不使用、1=缺失干员时使用、2=优先使用、3=强制使用。"
+    },
+    "support_unit_name": {
+      "type": "string",
+      "runtime_mutable": true,
+      "description": "指定使用的助战干员名称。"
+    }
+  },
+  "oneOf": [
+    { "required": ["filename"] },
+    { "required": ["copilot_ref"] },
+    { "required": ["copilot_json"] },
+    { "required": ["copilot_list"] }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "task_type": "Reclamation",
+  "scenario": "stopped",
+  "status": "stopped",
+  "params": {
+    "theme": "Fire",
+    "mode": 1
+  },
+  "summary": {
+    "theme": "Fire",
+    "mode": 1,
+    "loops": 1,
+    "crafted": 1
+  }
+}

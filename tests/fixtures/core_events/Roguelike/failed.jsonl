@@ -1,0 +1,7 @@
+{"msg": 10001, "details": {"taskchain": "Roguelike", "taskid": 1}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "Roguelike", "taskid": 1, "details": {"task": "StartExplore", "exec_times": 1}}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "Roguelike", "taskid": 1, "details": {"task": "StageCombatDpsEnter", "exec_times": 1}}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "Roguelike", "taskid": 1, "details": {"task": "MissionFailedFlag", "exec_times": 1}}, "delay_ms": 0}
+{"msg": 10003, "details": {"taskchain": "Roguelike", "taskid": 1, "what": "RoutingRestart", "why": "StuckOnNode"}, "delay_ms": 0}
+{"msg": 20000, "details": {"class": "RoguelikeTask", "subtask": "RoguelikeTask", "what": "UnknownScreen", "taskchain": "Roguelike", "taskid": 1, "details": {}}, "delay_ms": 0}
+{"msg": 10000, "details": {"taskchain": "Roguelike", "taskid": 1, "error": "RoguelikeTask failed"}, "delay_ms": 0}

@@ -1,0 +1,15 @@
+{
+  "status": "succeeded",
+  "OperBox": {
+    "box_ref": "<box_ref>",
+    "owned": 3,
+    "total": 4,
+    "by_rarity": {
+      "6": 1,
+      "5": 1,
+      "4": 1
+    },
+    "elite2": 2,
+    "max_potential": 2
+  }
+}

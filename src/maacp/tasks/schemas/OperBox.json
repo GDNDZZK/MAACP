@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "maa://schema/task/OperBox",
+  "title": "OperBox",
+  "description": "干员识别：扫描干员列表（持有状态、精英化、等级、潜能）并持久化为 box_ref 快照（可供 box_query、prts_search 与 Recruit 潜能叠加使用）。",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "enable": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "是否启用本任务。"
+    }
+  }
+}

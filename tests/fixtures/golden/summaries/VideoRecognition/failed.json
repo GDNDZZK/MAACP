@@ -1,0 +1,12 @@
+{
+  "task_type": "VideoRecognition",
+  "scenario": "failed",
+  "status": "failed",
+  "params": {
+    "filename": "/tmp/broken.mp4"
+  },
+  "summary": {
+    "copilot_ref": null,
+    "output_file": null
+  }
+}

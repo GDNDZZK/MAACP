@@ -1,0 +1,17 @@
+{
+  "status": "failed",
+  "Infrast": {
+    "facilities": [
+      {
+        "facility": "Mfg",
+        "index": 0,
+        "product": null,
+        "not_enough_staff": true,
+        "kept_unchanged_reason": null,
+        "custom_issues": []
+      }
+    ],
+    "dorm_double_confirms": 0,
+    "plan_index": null
+  }
+}

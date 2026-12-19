@@ -1,0 +1,14 @@
+{
+  "task_type": "SingleStep",
+  "scenario": "success",
+  "status": "succeeded",
+  "params": {
+    "type": "copilot",
+    "subtype": "stage",
+    "details": {"stage_name": "main_01-07"}
+  },
+  "summary": {
+    "subtype": "action",
+    "actions_pushed": 3
+  }
+}

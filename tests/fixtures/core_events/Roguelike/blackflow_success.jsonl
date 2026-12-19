@@ -1,0 +1,4 @@
+{"msg": 10001, "details": {"taskchain": "Roguelike", "taskid": 1}, "delay_ms": 0}
+{"msg": 20001, "details": {"class": "ProcessTask", "subtask": "ProcessTask", "taskchain": "Roguelike", "taskid": 1, "details": {"task": "StartExplore", "exec_times": 1}}, "delay_ms": 0}
+{"msg": 20003, "details": {"what": "BlackFlowStartRun", "taskchain": "Roguelike", "taskid": 1, "details": {"status": "matched", "rewards": ["ingot", "hope"]}}, "delay_ms": 0}
+{"msg": 10002, "details": {"taskchain": "Roguelike", "taskid": 1}, "delay_ms": 0}

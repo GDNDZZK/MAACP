@@ -1,0 +1,46 @@
+MAACP — Atomic MAA (MaaAssistantArknights) + prts.plus MCP Server
+Copyright (c) 2026 MAACP Contributors
+
+This project is licensed under the GNU Affero General Public License v3.0 only
+(SPDX-License-Identifier: AGPL-3.0-only). See the LICENSE file for full text.
+
+================================================================================
+Third-Party Notices & Attributions
+================================================================================
+
+1. MaaAssistantArknights (MAA)
+   - Project: https://github.com/MaaAssistantArknights/MaaAssistantArknights
+   - Website: https://maa.plus/
+   - Documentation: https://docs.maa.plus/
+   - License: AGPL-3.0-only
+   - Disclaimer: MAACP is an independent third-party project and is NOT an
+     official project of, nor affiliated with or endorsed by, the MAA Team.
+   - Bundled files:
+     * src/maacp/vendor/maa-infra.schema.json
+     * src/maacp/vendor/maa_tasks_schema.json
+     See src/maacp/vendor/NOTICE for exact upstream tag and commit SHA.
+   - Runtime-downloaded components (not bundled in this package):
+     * libMaaCore / MaaCore binary packages from MAA GitHub Releases or
+       MirrorChyan (AGPL-3.0-only)
+     * MaaResource (https://github.com/MaaAssistantArknights/MaaResource,
+       AGPL-3.0-only)
+     * Activity stage metadata from https://api.maa.plus
+
+2. prts.plus (MAA Copilot Platform)
+   - Website: https://prts.plus
+   - API: https://prts.maa.plus
+   - MAACP accesses prts.plus read-only on demand. All copilot strategies
+     remain the copyright of their respective original authors. MAACP preserves
+     author attribution and links back to https://prts.plus/operation/{id}.
+
+3. Arknights / Game Data
+   - Arknights (明日方舟) and its game assets/data are the intellectual property
+     of Hypergryph Network Technology Co., Ltd. (上海鹰角网络科技有限公司) and
+     its publishers.
+   - Module metadata (uniequip_table.json) from Kengxxiao/ArknightsGameData is
+     fetched and cached at runtime only when needed for copilot v2->v3 migration
+     and is not redistributed inside MAACP packages.
+
+4. Android Platform Tools (ADB)
+   - Optional runtime download via `maacp install --with-adb` from official
+     Google Android SDK Platform Tools distribution.

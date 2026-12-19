@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "maa://schema/task/Recruit",
+  "title": "Recruit",
+  "description": "公开招募：自动识别词条、刷新、选定星级组合、设置时间、确认与加急，并支持叠加 Box 潜能标记（NEW / MAX）。",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["select", "confirm"],
+  "properties": {
+    "enable": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "是否启用本任务。"
+    },
+    "refresh": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否自动刷新三星词条。"
+    },
+    "select": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 6
+      },
+      "runtime_mutable": true,
+      "description": "需要自动点选词条的星级列表（如 [4, 5, 6]）。"
+    },
+    "confirm": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 6
+      },
+      "runtime_mutable": true,
+      "description": "需要自动点击确认招募的星级列表（如 [3, 4]）。"
+    },
+    "level3_recruitment_permit_reserve": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "runtime_mutable": true,
+      "description": "三星招募保留的招聘许可数量阈值。"
+    },
+    "first_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "runtime_mutable": true,
+      "description": "优先选择的词条列表。"
+    },
+    "extra_tags_mode": {
+      "type": "integer",
+      "enum": [0, 1, 2],
+      "default": 0,
+      "runtime_mutable": true,
+      "description": "三星额外选词条策略：0 默认，1 即使可能冲突也多选，2 多选更多词条。"
+    },
+    "times": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "runtime_mutable": true,
+      "description": "最大招募次数（0 表示仅识别不确认招募）。"
+    },
+    "set_time": {
+      "type": "boolean",
+      "default": true,
+      "runtime_mutable": true,
+      "description": "是否自动设置招募时间。"
+    },
+    "expedite": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否使用加急许可。"
+    },
+    "expedite_times": {
+      "type": "integer",
+      "minimum": 0,
+      "runtime_mutable": true,
+      "description": "最大使用加急许可次数。"
+    },
+    "skip_robot": {
+      "type": "boolean",
+      "default": true,
+      "deprecated": true,
+      "runtime_mutable": true,
+      "description": "已废弃：识别到支援机械词条时是否跳过。"
+    },
+    "preserve_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "runtime_mutable": true,
+      "description": "识别到后保留不覆盖的词条列表。"
+    },
+    "recruitment_time": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "runtime_mutable": true,
+      "description": "按星级自定义招募时间（分钟），如 {\"3\": 460, \"4\": 540}。"
+    },
+    "report_to_penguin": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否汇报企鹅物流（MAACP 不处理 ReportRequest，设为 true 将附 REPORT_NOT_SUPPORTED 告警）。"
+    },
+    "penguin_id": {
+      "type": "string",
+      "runtime_mutable": true,
+      "description": "企鹅物流汇报 ID。"
+    },
+    "report_to_yituliu": {
+      "type": "boolean",
+      "default": false,
+      "runtime_mutable": true,
+      "description": "是否汇报一图流（MAACP 不处理 ReportRequest，设为 true 将附 REPORT_NOT_SUPPORTED 告警）。"
+    },
+    "yituliu_id": {
+      "type": "string",
+      "runtime_mutable": true,
+      "description": "一图流汇报 ID。"
+    },
+    "server": {
+      "type": "string",
+      "enum": ["CN", "US", "JP", "KR"],
+      "default": "CN",
+      "runtime_mutable": true,
+      "description": "服务器区域。"
+    },
+    "box_ref": {
+      "type": "string",
+      "x-maacp": true,
+      "runtime_mutable": false,
+      "description": "MAACP 扩展：用于潜能叠加（NEW/MAX）的 Box 引用，可填 box_...、\"latest\" 或 \"latest:<instance_id>\"，缺省使用当前设备最新 Box。"
+    }
+  }
+}

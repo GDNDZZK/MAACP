@@ -1,0 +1,15 @@
+{
+  "task_type": "Custom",
+  "scenario": "success",
+  "status": "succeeded",
+  "params": {
+    "task_names": ["EventShopBuy"],
+    "params": {
+      "event_shop": {"blacklist": ["家具零件"]}
+    }
+  },
+  "summary": {
+    "task_names": ["EventShopBuy"],
+    "gacha_requested": false
+  }
+}

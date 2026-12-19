@@ -1,0 +1,41 @@
+{
+  "type": "SSS",
+  "stage_name": "多索雷斯换水口",
+  "minimum_required": "v5.0.0",
+  "doc": {
+    "title": "保全派驻示例"
+  },
+  "opers": [
+    {
+      "name": "澄闪",
+      "skill": 3,
+      "requirements": {"elite": 2}
+    }
+  ],
+  "tool_men": {
+    "Pioneer": 3,
+    "Sniper": 4
+  },
+  "equipment": ["A"],
+  "strategy": "优先狙击",
+  "buff": "攻速",
+  "blacklist": ["安赛尔"],
+  "stages": [
+    {
+      "stage_name": "第一层",
+      "draw_as_possible": true,
+      "strategies": [{"core": "澄闪"}],
+      "actions": [
+        {
+          "type": "Deploy",
+          "name": "澄闪",
+          "location": [4, 4],
+          "direction": "Right"
+        },
+        {
+          "type": "SpeedUp"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{"msg": 10001, "details": {"taskchain": "VideoRecognition", "taskid": 1}, "delay_ms": 0}
+{"msg": 20003, "details": {"what": "VideoRecognitionProgress", "taskchain": "VideoRecognition", "taskid": 1, "details": {"frames": 120}}, "delay_ms": 0}
+{"msg": 20003, "details": {"what": "VideoRecognitionOutput", "taskchain": "VideoRecognition", "taskid": 1, "details": {"output_file": "/tmp/recognized_1_7.json", "copilot_ref": "cop_01JVIDEORECOGNITION000001"}}, "delay_ms": 0}
+{"msg": 10002, "details": {"taskchain": "VideoRecognition", "taskid": 1}, "delay_ms": 0}

@@ -1,0 +1,29 @@
+{
+  "task_type": "Roguelike",
+  "scenario": "success",
+  "status": "succeeded",
+  "params": {
+    "theme": "Sami",
+    "mode": 0
+  },
+  "summary": {
+    "theme": "Sami",
+    "mode": 0,
+    "explorations": 1,
+    "battles_won": 3,
+    "battles_lost": 0,
+    "abandoned": 0,
+    "invest_times": 2,
+    "invest_full": false,
+    "nodes": {
+      "trader": 1,
+      "safehouse": 1,
+      "encounter": 1,
+      "combat": 1,
+      "emergency": 1,
+      "dreadful_foe": 1
+    },
+    "collapsal_paradigms": ["去量深化"],
+    "routing_restarts": 0
+  }
+}

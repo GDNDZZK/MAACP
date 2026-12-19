@@ -1,0 +1,52 @@
+{
+  "title": "菲亚梅塔+无人机+训练室专项排班示例",
+  "description": "演示 Fiammetta（前置回满巫恋心情）、drones（后置加速贸易站）、training（operatorsA/operatorsB）以及会客室保持不变（空数组 []）的合法用法。",
+  "plans": [
+    {
+      "name": "菲亚梅塔充能与训练室排班",
+      "period": [
+        ["08:00", "23:59"]
+      ],
+      "Fiammetta": {
+        "enable": true,
+        "target": "巫恋",
+        "order": "pre"
+      },
+      "drones": {
+        "enable": true,
+        "room": "trading",
+        "index": 1,
+        "rule": "all",
+        "order": "post"
+      },
+      "rooms": {
+        "trading": [
+          {
+            "operators": ["巫恋", "但书", "龙舌兰"],
+            "product": "LMD",
+            "sort": true
+          },
+          {
+            "skip": true
+          }
+        ],
+        "meeting": [],
+        "training": [
+          {
+            "operatorsA": ["艾丽妮", "能天使"],
+            "operatorsB": ["玛恩纳", "澄闪"]
+          }
+        ],
+        "dormitory": [
+          {
+            "candidates": ["菲亚梅塔", "巫恋", "但书", "龙舌兰"],
+            "autofill": true
+          },
+          {"autofill": true},
+          {"autofill": true},
+          {"autofill": true}
+        ]
+      }
+    }
+  ]
+}

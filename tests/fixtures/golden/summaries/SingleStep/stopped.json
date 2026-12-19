@@ -1,0 +1,14 @@
+{
+  "task_type": "SingleStep",
+  "scenario": "stopped",
+  "status": "stopped",
+  "params": {
+    "type": "copilot",
+    "subtype": "action",
+    "details": {"type": "Deploy", "name": "棘刺", "location": [6, 3], "direction": "Left"}
+  },
+  "summary": {
+    "subtype": "action",
+    "actions_pushed": 1
+  }
+}

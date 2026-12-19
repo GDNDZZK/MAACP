@@ -1,0 +1,84 @@
+{
+  "version": 3,
+  "stage_name": "main_01-07",
+  "difficulty": 0,
+  "minimum_required": "v4.0.0",
+  "doc": {
+    "title": "1-7 单核挂机",
+    "details": "常规刷岩作业"
+  },
+  "opers": [
+    {
+      "name": "棘刺",
+      "skill": 3,
+      "skill_usage": 2,
+      "skill_times": 2,
+      "requirements": {
+        "elite": 2,
+        "level": 60,
+        "skill_level": 7,
+        "module": 1
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "任意先锋",
+      "opers": [
+        {
+          "name": "桃金娘",
+          "skill": 1,
+          "skill_usage": 1
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "Deploy",
+      "name": "任意先锋",
+      "location": [4, 3],
+      "direction": "Right",
+      "costs": 8
+    },
+    {
+      "type": "部署",
+      "name": "棘刺",
+      "location": [6, 3],
+      "direction": "左",
+      "pre_delay": 500,
+      "post_delay": 500
+    },
+    {
+      "type": "二倍速"
+    },
+    {
+      "type": "Skill",
+      "name": "棘刺",
+      "kills": 5,
+      "timeout": 999999999
+    },
+    {
+      "type": "Click",
+      "rect": [100, 100, 50, 50]
+    },
+    {
+      "type": "Swipe",
+      "begin": [200, 200, 20, 20],
+      "end": [600, 200, 20, 20],
+      "duration": 300
+    },
+    {
+      "type": "MoveCamera",
+      "distance": [4.5, -2.0]
+    },
+    {
+      "type": "SetUnitLocation",
+      "name": "棘刺",
+      "location": [6, 3]
+    },
+    {
+      "type": "摆完挂机"
+    }
+  ]
+}

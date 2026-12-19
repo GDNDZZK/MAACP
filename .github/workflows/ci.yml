@@ -1,0 +1,209 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-typecheck:
+    name: Lint & Typecheck (ruff + pyright)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.13"
+
+      - name: Install dev dependencies
+        run: uv sync --group dev --python 3.13
+
+      - name: Run ruff check
+        run: uv run ruff check src tests
+
+      - name: Run pyright
+        run: uv run pyright
+
+  test-matrix:
+    name: Test (${{ matrix.os }} / py${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-24.04
+          - ubuntu-24.04-arm
+          - windows-2025
+          - windows-11-arm
+          - macos-15
+          - macos-13
+        python-version:
+          - "3.11"
+          - "3.13"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure MSVC (Windows x64)
+        if: matrix.os == 'windows-2025'
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Configure MSVC (Windows arm64)
+        if: matrix.os == 'windows-11-arm'
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: arm64
+
+      - name: Ensure gcc available (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          if ! command -v gcc >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y gcc
+          fi
+          gcc --version
+
+      - name: Verify clang available (macOS)
+        if: runner.os == 'macOS'
+        shell: bash
+        run: clang --version
+
+      - name: Verify MSVC cl.exe available (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: where cl
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dev dependencies
+        run: uv sync --group dev --python ${{ matrix.python-version }}
+
+      - name: Run unit tests
+        run: uv run pytest tests/unit -v
+
+      - name: Run native C ABI compilation & binding tests
+        run: uv run pytest tests/native -m native -v
+
+      - name: Run mock worker integration tests
+        run: uv run pytest tests/integration -v
+
+      - name: Run daemon lifecycle tests
+        shell: bash
+        run: |
+          if [ -d tests/lifecycle ] && find tests/lifecycle -maxdepth 2 -name 'test_*.py' | grep -q .; then
+            uv run pytest tests/lifecycle -m lifecycle -v
+          else
+            echo "No lifecycle test files found under tests/lifecycle yet; skipping."
+          fi
+
+      - name: Run offline contract tests
+        run: uv run pytest tests/contract -m "not live_prts and not live_github and not live_mirrorchyan and not e2e" -v
+
+  build-and-smoke:
+    name: Wheel Build & Smoke (${{ matrix.os }})
+    needs: [lint-and-typecheck]
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-24.04
+          - ubuntu-24.04-arm
+          - windows-2025
+          - windows-11-arm
+          - macos-15
+          - macos-13
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.13"
+
+      - name: Build sdist and wheel
+        run: uv build
+
+      - name: Verify wheel includes _skills, task schemas, vendor schemas, and license files
+        shell: bash
+        run: |
+          uv run --no-project python - <<'PY'
+          import glob
+          import zipfile
+
+          wheels = sorted(glob.glob("dist/*.whl"))
+          assert len(wheels) == 1, f"Expected exactly 1 wheel in dist/, found: {wheels}"
+          whl_path = wheels[0]
+          with zipfile.ZipFile(whl_path) as zf:
+              names = set(zf.namelist())
+
+          expected_skills = [
+              "maacp-quickstart",
+              "maacp-policy",
+              "maacp-daily-routine",
+              "maacp-fight-planning",
+              "maacp-recruit",
+              "maacp-infrast-scheduling",
+              "maacp-copilot-prts",
+              "maacp-roguelike",
+              "maacp-reclamation-stronghold",
+              "maacp-box-depot-growth",
+              "maacp-device-fallback",
+              "maacp-troubleshooting",
+              "maacp-daemon-ops",
+          ]
+          missing_skills = [
+              f"maacp/_skills/{s}/SKILL.md"
+              for s in expected_skills
+              if f"maacp/_skills/{s}/SKILL.md" not in names
+          ]
+          assert not missing_skills, f"Missing packaged skills in {whl_path}: {missing_skills}"
+
+          expected_vendor = [
+              "maacp/vendor/maa_tasks_schema.json",
+              "maacp/vendor/maa-infra.schema.json",
+              "maacp/vendor/NOTICE",
+          ]
+          missing_vendor = [p for p in expected_vendor if p not in names]
+          assert not missing_vendor, f"Missing vendored schemas in {whl_path}: {missing_vendor}"
+
+          task_schemas = sorted(
+              n for n in names if n.startswith("maacp/tasks/schemas/") and n.endswith(".json")
+          )
+          assert len(task_schemas) == 20, f"Expected 20 task schemas, found {len(task_schemas)}: {task_schemas}"
+
+          license_entries = [n for n in names if ".dist-info/licenses/" in n]
+          assert any(n.endswith("/LICENSE") for n in license_entries), f"LICENSE missing from wheel: {license_entries}"
+          assert any(n.endswith("/NOTICE") for n in license_entries), f"NOTICE missing from wheel: {license_entries}"
+          print(f"Verified wheel {whl_path}: 13 skills, 20 task schemas, vendored schemas, LICENSE & NOTICE OK.")
+          PY
+
+      - name: Smoke test uvx --from dist/*.whl maacp --version
+        shell: bash
+        run: |
+          WHEEL=$(ls dist/*.whl | head -n 1)
+          echo "Smoke testing wheel: ${WHEEL}"
+          uvx --from "${WHEEL}" maacp --version

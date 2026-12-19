@@ -1,0 +1,25 @@
+{
+  "status": "succeeded",
+  "Infrast": {
+    "facilities": [
+      {
+        "facility": "Mfg",
+        "index": 0,
+        "product": "Pure Gold",
+        "not_enough_staff": false,
+        "kept_unchanged_reason": null,
+        "custom_issues": []
+      },
+      {
+        "facility": "Trade",
+        "index": 0,
+        "product": "LMD",
+        "not_enough_staff": false,
+        "kept_unchanged_reason": "morale sufficient",
+        "custom_issues": []
+      }
+    ],
+    "dorm_double_confirms": 1,
+    "plan_index": 0
+  }
+}

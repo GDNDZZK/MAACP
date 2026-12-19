@@ -1,0 +1,136 @@
+name: Nightly Contract Tests
+
+on:
+  schedule:
+    # Run daily at 03:00 UTC
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+    inputs:
+      run_live_prts:
+        description: "Run live prts.plus contract tests"
+        type: boolean
+        default: true
+      run_live_github:
+        description: "Run live GitHub Release & upstream schema drift tests"
+        type: boolean
+        default: true
+      run_live_mirrorchyan:
+        description: "Run live MirrorChyan contract tests (requires MAACP_TEST_MIRRORCHYAN_CDK secret)"
+        type: boolean
+        default: true
+
+concurrency:
+  group: nightly-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  live-prts:
+    name: Live Contract — prts.plus
+    if: github.event_name != 'workflow_dispatch' || inputs.run_live_prts
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.13"
+
+      - name: Install dev dependencies
+        run: uv sync --group dev --python 3.13
+
+      - name: Run live prts.plus contract tests
+        run: uv run pytest tests/contract/test_prts_live.py -m live_prts -v
+
+  live-github:
+    name: Live Contract — GitHub Releases & 6-Platform Assets
+    if: github.event_name != 'workflow_dispatch' || inputs.run_live_github
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.13"
+
+      - name: Install dev dependencies
+        run: uv sync --group dev --python 3.13
+
+      - name: Run live GitHub Release asset & digest contract tests
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: uv run pytest tests/contract/test_github_live.py -m live_github -v
+
+  live-mirrorchyan:
+    name: Live Contract — MirrorChyan API
+    if: github.event_name != 'workflow_dispatch' || inputs.run_live_mirrorchyan
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.13"
+
+      - name: Install dev dependencies
+        run: uv sync --group dev --python 3.13
+
+      - name: Run live MirrorChyan contract tests (skips cleanly if secret unset)
+        env:
+          MAACP_TEST_MIRRORCHYAN_CDK: ${{ secrets.MAACP_TEST_MIRRORCHYAN_CDK }}
+        run: uv run pytest tests/contract/test_mirrorchyan_live.py -m live_mirrorchyan -v
+
+  task-schema-drift:
+    name: Contract — Task Schema Drift (Local + Upstream MAA)
+    if: github.event_name != 'workflow_dispatch' || inputs.run_live_github
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.13"
+
+      - name: Install dev dependencies
+        run: uv sync --group dev --python 3.13
+
+      - name: Run offline + upstream task schema drift detection
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: uv run pytest tests/contract/test_task_schema_drift.py -m "" -v
+
+  key-tasks-exist:
+    name: Contract — Key Tasks Existence (Table + Upstream MaaResource)
+    if: github.event_name != 'workflow_dispatch' || inputs.run_live_github
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.13"
+
+      - name: Install dev dependencies
+        run: uv sync --group dev --python 3.13
+
+      - name: Run key tasks existence contract tests
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: uv run pytest tests/contract/test_key_tasks_exist.py -m "" -v

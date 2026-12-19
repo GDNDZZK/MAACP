@@ -1,0 +1,6 @@
+{"msg": 10001, "details": {"taskchain": "Copilot", "taskid": 1}, "delay_ms": 0}
+{"msg": 20003, "details": {"what": "StageInfo", "taskchain": "Copilot", "taskid": 1, "details": {"name": "main_12-17", "map_size": [12, 8]}}, "delay_ms": 0}
+{"msg": 20003, "details": {"what": "CopilotFormation", "taskchain": "Copilot", "taskid": 1, "details": {"missing_opers": ["伊内丝"]}}, "delay_ms": 0}
+{"msg": 20003, "details": {"what": "UnsupportedLevel", "taskchain": "Copilot", "taskid": 1, "details": {"name": "main_12-17"}}, "delay_ms": 0}
+{"msg": 20000, "details": {"class": "CopilotTask", "subtask": "CopilotTask", "what": "UnsupportedLevel", "taskchain": "Copilot", "taskid": 1, "details": {}}, "delay_ms": 0}
+{"msg": 10000, "details": {"taskchain": "Copilot", "taskid": 1, "error": "UnsupportedLevel"}, "delay_ms": 0}

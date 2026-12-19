@@ -1,0 +1,13 @@
+{
+  "status": "stopped",
+  "OperBox": {
+    "box_ref": null,
+    "owned": 1,
+    "total": 1,
+    "by_rarity": {
+      "6": 1
+    },
+    "elite2": 1,
+    "max_potential": 1
+  }
+}

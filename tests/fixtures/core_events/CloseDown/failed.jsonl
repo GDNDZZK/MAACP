@@ -1,0 +1,4 @@
+{"msg":10001,"details":{"taskid":1,"taskchain":"CloseDown"},"delay_ms":0}
+{"msg":20000,"details":{"taskid":1,"taskchain":"CloseDown","subtask":"CloseDownTask","class":"CloseDownTask","details":{"why":"ADB force-stop failed"}},"delay_ms":0}
+{"msg":10000,"details":{"taskid":1,"taskchain":"CloseDown","error":"CloseDownError"},"delay_ms":0}
+{"msg":3,"details":{"taskid":1,"taskchain":"CloseDown"},"delay_ms":0}
